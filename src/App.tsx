@@ -1,7 +1,8 @@
 import React from "react";
 
 const SHOPIFY_APP_URL = "https://apps.shopify.com/order-merging";
-const SUPPORT_MAILTO = "mailto:support@briocommerce.com";
+const SUPPORT_EMAIL = "support@ordermerging.com";
+const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}`;
 const PRIVACY_PATH = "/privacy";
 const TERMS_PATH = "/terms";
 const NAV_LINKS = [
@@ -366,12 +367,13 @@ function Calculator() {
               className={`mt-6 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold text-[#86efac]`}
             >
               {o.mergesToPay === 1
-                ? `Pays for itself after 1 merged order.`
-                : `Pays for itself after ${o.mergesToPay} merged orders.`}
+                ? `Pays for itself in 1 merge`
+                : `Pays for itself in ${o.mergesToPay} merges`}
             </p>
             <p className={`mt-3 text-xs text-white/50`}>
-              About {Math.round(o.labelsAvoided).toLocaleString()} extra labels
-              avoided each month at these settings.
+              About {Math.round(o.labelsAvoided).toLocaleString()} extra{" "}
+              {Math.round(o.labelsAvoided) === 1 ? `label` : `labels`} avoided
+              each month at these settings.
             </p>
             <a
               href={SHOPIFY_APP_URL}
@@ -746,12 +748,8 @@ function HeroPreview() {
               <span className={`text-muted`}>Shipping saved</span>
               <span className={`font-extrabold text-save`}>$22.00</span>
             </div>
-            <div className={`mt-3 rounded-2xl bg-[#f7fbf8] px-3 py-3`}>
-              <p
-                className={`whitespace-nowrap text-[12px] font-bold leading-6 text-save sm:text-[13px]`}
-              >
-                Health check: Revenue · Stock · Label ✓
-              </p>
+            <div className={`health-pill mt-3`}>
+              <p>✓ Revenue · Stock · Label checked</p>
             </div>
             <div
               className={`mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[#faf9f7] px-3 py-2.5`}
@@ -781,7 +779,7 @@ function HeroPreview() {
   );
 }
 var se = [
-  `Free manual merges`,
+  `Never pay for the basics — free manual merges forever`,
   `One flat plan for automated & AI merges (never priced by volume)`,
   `1-click, Autopilot, or rules`,
   `Order notes, tags & Shopify Flow`,
@@ -820,16 +818,23 @@ function Hero() {
           <p className={`mt-5 max-w-lg text-lg text-muted sm:text-xl`}>
             Stop paying twice to ship to the same buyer.
           </p>
-          <div className={`mt-7 flex flex-col gap-3 sm:flex-row`}>
+          <p className={`mt-2 max-w-lg text-sm font-semibold text-ink sm:text-[15px]`}>
+            Built for repeat-buyer DTC, B2B, and flash-sale Shopify stores —
+            nothing auto-merges without your approval.
+          </p>
+          <div className={`hero-ctas mt-7`}>
             <a
               href={SHOPIFY_APP_URL}
-              className={`btn-primary inline-flex`}
+              className={`btn-primary inline-flex whitespace-nowrap`}
               target={`_blank`}
               rel={`noreferrer`}
             >
               Install Free on Shopify
             </a>
-            <a href={`#calculator`} className={`btn-secondary inline-flex`}>
+            <a
+              href={`#calculator`}
+              className={`btn-secondary inline-flex whitespace-nowrap`}
+            >
               Calculate your savings
             </a>
           </div>
@@ -850,6 +855,121 @@ function Hero() {
           </ul>
         </div>
         <HeroPreview />
+      </div>
+    </section>
+  );
+}
+var REVIEWS = [
+  {
+    store: `Morgan Ranch Beef`,
+    country: `United States`,
+    date: `Dec 2, 2026`,
+    logo: `logos/morgan-ranch-beef.png`,
+    logoClass: `review-logo-lg`,
+    quote: `Easy to use. When I needed help, support was quick, knowledgable, and friendly. I am able to change settings for my Christmas season and the rest of the year.`,
+  },
+  {
+    store: `Body & Spa Shop`,
+    country: `Netherlands`,
+    date: `Nov 28, 2026`,
+    logo: `logos/body-spa-shop.png`,
+    logoClass: `review-logo-md`,
+    quote: `just what we were looking for! an easy way to automatically merge orders with the same shipping address.`,
+  },
+  {
+    store: `Flowstate`,
+    country: `United States`,
+    date: `Jan 30, 2026`,
+    logo: `logos/flowstate.png`,
+    logoClass: `review-logo-md`,
+    quote: `Hats off to this app. It's truly solved my issue of paying double for shipping, and it's all automatic. No more mistakes or manually having to merge things!`,
+  },
+  {
+    store: `Boutique Husky`,
+    country: `Canada`,
+    date: `Jan 27, 2026`,
+    logo: `logos/boutique-husky.png`,
+    logoClass: `review-logo-sm`,
+    quote: `We run a high-volume B2B operation and this app has been a huge win for us. … Easy to configure, reliable in production.`,
+  },
+  {
+    store: `Supernormal`,
+    country: `United Kingdom`,
+    date: `Aug 21, 2026`,
+    logo: `logos/supernormal.svg`,
+    logoClass: `review-logo-xs`,
+    quote: `Great app would recommend to others`,
+  },
+];
+function ReviewStars() {
+  return (
+    <span
+      className={`inline-flex items-center gap-1`}
+      role={`img`}
+      aria-label={`5 out of 5 stars`}
+    >
+      {[0, 1, 2, 3, 4].map((e) => (
+        <svg
+          key={e}
+          width={13}
+          height={13}
+          viewBox={`0 0 20 20`}
+          aria-hidden={`true`}
+        >
+          <path
+            fill={`#E26A3B`}
+            d={`M10 1.6l2.47 5.2 5.7.72-4.2 3.9 1.08 5.64L10 14.28l-5.05 2.78 1.08-5.64-4.2-3.9 5.7-.72L10 1.6z`}
+          />
+        </svg>
+      ))}
+    </span>
+  );
+}
+function Reviews() {
+  return (
+    <section
+      id={`reviews`}
+      aria-labelledby={`reviews-heading`}
+      className={`border-y border-line bg-white px-4 py-14 sm:px-6`}
+    >
+      <div className={`mx-auto max-w-6xl`}>
+        <h2
+          id={`reviews-heading`}
+          className={`text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl`}
+        >
+          Trusted by Shopify merchants around the world
+        </h2>
+        <div className={`reviews-grid`}>
+          {REVIEWS.map((e) => (
+            <figure
+              key={e.store}
+              className={`card-lift review-card flex flex-col rounded-[24px] border border-line bg-ivory p-6`}
+            >
+              <div className={`flex items-center justify-between gap-3`}>
+                <div className={`flex h-9 items-center`}>
+                  <img
+                    src={assetUrl(e.logo)}
+                    alt={`${e.store} logo`}
+                    loading={`lazy`}
+                    className={`review-logo ${e.logoClass}`}
+                  />
+                </div>
+                <ReviewStars />
+              </div>
+              <blockquote
+                className={`mt-4 flex-1 text-[15px] leading-6 text-ink`}
+              >
+                “{e.quote}”
+              </blockquote>
+              <figcaption className={`review-caption`}>
+                <p className={`text-sm font-extrabold text-ink`}>{e.store}</p>
+                <p className={`whitespace-nowrap text-xs text-muted`}>
+                  {e.country} · {e.date}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -878,6 +998,8 @@ var le = [
       done: `Ready: 4 repeat buyers found — $52.80 in shipping to refund.`,
       action: `Approve 4 merges · $52.80 refund`,
       detail: `Read-only preview · #1020–#1027 ready · Tags & notes preserved`,
+      approvedAction: `4 merges approved · $52.80 refund queued`,
+      approvedDetail: `Live merge queued · #1020–#1027 · Tags & notes preserved`,
     },
     {
       id: `find`,
@@ -885,6 +1007,8 @@ var le = [
       done: `Found 3 buyers with matching addresses. Nothing has been changed yet.`,
       action: `Approve 3 merges · $31.40 refund`,
       detail: `Read-only preview · #1044, #1051, #1058 ready to merge`,
+      approvedAction: `3 merges approved · $31.40 refund queued`,
+      approvedDetail: `Live merge queued · #1044, #1051, #1058 · Tags & notes preserved`,
     },
     {
       id: `hold`,
@@ -892,6 +1016,8 @@ var le = [
       done: `Hold rule is ready. VIP tags stay on the merged order.`,
       action: `Approve hold + merge rule`,
       detail: `Shopify Flow hold · 2 hours · Release after merge`,
+      approvedAction: `Hold + merge rule approved`,
+      approvedDetail: `Live hold queued · 2 hours · Release after merge`,
     },
   ];
 function AiSection() {
@@ -914,10 +1040,11 @@ function AiSection() {
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
           >
             Ask your AI.{" "}
-            <span className={`text-ember`}>It handles the rest.</span>
+            <span className={`text-ember`}>Approve in one click.</span>
           </h2>
           <p className={`mt-3 text-muted`}>
-            Works with Claude, ChatGPT & Shopify Sidekick.
+            Works with Claude, ChatGPT & Shopify Sidekick. You approve every
+            change.
           </p>
         </div>
         <div className={`mt-10 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]`}>
@@ -1000,8 +1127,12 @@ function AiSection() {
               className={`mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[#faf9f7] px-4 py-3 hairline`}
             >
               <div>
-                <p className={`font-extrabold`}>{s.action}</p>
-                <p className={`text-xs text-muted`}>{s.detail}</p>
+                <p className={`font-extrabold`}>
+                  {i ? s.approvedAction : s.action}
+                </p>
+                <p className={`text-xs text-muted`}>
+                  {i ? s.approvedDetail : s.detail}
+                </p>
               </div>
               <Toggle
                 checked={i}
@@ -1252,8 +1383,11 @@ function Rules() {
       [],
     );
   return (
-    <section id={`rules`} className={`site-grid px-4 py-16 sm:px-6`}>
-      <div className={`mx-auto max-w-6xl`}>
+    <section
+      id={`rules`}
+      className={`site-grid overflow-x-hidden px-4 py-16 sm:px-6`}
+    >
+      <div className={`mx-auto max-w-6xl min-w-0`}>
         <div className={`mx-auto max-w-3xl text-center`}>
           <h2
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
@@ -1265,7 +1399,9 @@ function Rules() {
             automatically.
           </p>
         </div>
-        <div className={`mt-8 rounded-[32px] bg-white p-5 hairline sm:p-6`}>
+        <div
+          className={`mt-8 max-w-full min-w-0 overflow-x-hidden rounded-[32px] bg-white p-5 hairline sm:p-6`}
+        >
           <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
             COLLECTION WINDOWS & LIMITS
           </p>
@@ -1282,10 +1418,12 @@ function Rules() {
             <SelectChip options={ye} value={i} onChange={a} />
           </div>
           <div className={`mt-4 grid gap-4 md:grid-cols-2`}>
-            <div className={`rounded-[22px] bg-[#faf9f7] p-4 hairline`}>
-              <div className={`flex items-center justify-between gap-3`}>
+            <div
+              className={`max-w-full min-w-0 rounded-[22px] bg-[#faf9f7] p-4 hairline`}
+            >
+              <div className={`rules-limit-row`}>
                 <p className={`font-bold`}>Orders allowed per merge</p>
-                <div className={`flex gap-2`}>
+                <div className={`flex shrink-0 gap-2`}>
                   <Stepper
                     label={`Min`}
                     value={o}
@@ -1304,47 +1442,65 @@ function Rules() {
               </div>
             </div>
             <div
-              className={`flex items-center justify-between gap-3 rounded-[22px] bg-[#faf9f7] p-4 hairline`}
+              className={`rules-delay-row max-w-full min-w-0 rounded-[22px] bg-[#faf9f7] p-4 hairline`}
             >
-              <div>
+              <div className={`min-w-0`}>
                 <p className={`font-bold`}>Delay cancellation</p>
                 <p className={`text-sm text-muted`}>
                   Wait before canceling source orders so fulfillment and emails
                   stay clean.
                 </p>
               </div>
-              <div className={`flex items-center gap-2`}>
-                <span
-                  className={`whitespace-nowrap rounded-full bg-[#fff1ea] px-2.5 py-1 text-xs font-bold text-ember`}
-                >
-                  30 min delay
-                </span>
+              <div className={`flex shrink-0 items-center gap-2`}>
+                {d ? (
+                  <span
+                    className={`whitespace-nowrap rounded-full bg-[#fff1ea] px-2.5 py-1 text-xs font-bold text-ember`}
+                  >
+                    30 min delay
+                  </span>
+                ) : (
+                  <span
+                    className={`whitespace-nowrap rounded-full bg-[#f3f1ed] px-2.5 py-1 text-xs font-bold text-muted`}
+                  >
+                    Off
+                  </span>
+                )}
                 <Toggle checked={d} onChange={f} label={`Delay cancellation`} />
               </div>
             </div>
           </div>
         </div>
         <div className={`mt-4 grid gap-4 lg:grid-cols-2`}>
-          <div className={`rounded-[32px] bg-white p-5 hairline sm:p-6`}>
+          <div
+            className={`max-w-full min-w-0 overflow-x-hidden rounded-[32px] bg-white p-5 hairline sm:p-6`}
+          >
             <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
               SHIPPING & DISCOUNTS
             </p>
-            <div className={`mt-4 flex items-center justify-between gap-3`}>
+            <div className={`rules-shipping-head mt-4`}>
               <p className={`text-lg font-extrabold`}>
                 Free shipping threshold
               </p>
               <div className={`flex items-center gap-2`}>
-                {S ? (
-                  <span
-                    className={`rounded-full bg-[#eaf7ee] px-2.5 py-1 text-xs font-bold text-save`}
-                  >
-                    Free shipping unlocked ✓
-                  </span>
+                {p ? (
+                  S ? (
+                    <span
+                      className={`rounded-full bg-[#eaf7ee] px-2.5 py-1 text-xs font-bold text-save`}
+                    >
+                      Free shipping unlocked ✓
+                    </span>
+                  ) : (
+                    <span
+                      className={`rounded-full bg-[#f3f1ed] px-2.5 py-1 text-xs font-bold text-muted`}
+                    >
+                      Below threshold
+                    </span>
+                  )
                 ) : (
                   <span
                     className={`rounded-full bg-[#f3f1ed] px-2.5 py-1 text-xs font-bold text-muted`}
                   >
-                    Below threshold
+                    Off
                   </span>
                 )}
                 <Toggle
@@ -1355,7 +1511,10 @@ function Rules() {
               </div>
             </div>
             <div
-              className={`mt-4 h-3 overflow-hidden rounded-full bg-[#ece7df]`}
+              className={`mt-4 ${p ? `` : `rules-shipping-off`}`}
+            >
+            <div
+              className={`h-3 overflow-hidden rounded-full bg-[#ece7df]`}
             >
               <div
                 className={`h-full rounded-full ${S ? `bg-save` : `bg-ember`}`}
@@ -1379,6 +1538,7 @@ function Rules() {
                   min={20}
                   max={180}
                   value={h}
+                  disabled={!p}
                   onChange={(e) => g(Number(e.target.value))}
                 />
               </label>
@@ -1390,9 +1550,11 @@ function Rules() {
                   min={50}
                   max={150}
                   value={_}
+                  disabled={!p}
                   onChange={(e) => y(Number(e.target.value))}
                 />
               </label>
+            </div>
             </div>
             <p className={`mt-3 text-sm text-muted`}>
               Auto-refunds shipping when combined orders cross your threshold.
@@ -1420,7 +1582,9 @@ function Rules() {
               ))}
             </div>
           </div>
-          <div className={`rounded-[32px] bg-white p-5 hairline sm:p-6`}>
+          <div
+            className={`max-w-full min-w-0 overflow-x-hidden rounded-[32px] bg-white p-5 hairline sm:p-6`}
+          >
             <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
               ORDER NOTES & TAGS
             </p>
@@ -1550,7 +1714,7 @@ function Faq() {
             <span className={`block text-ember`}>Fast replies.</span>
           </h2>
           <p className={`mt-4 max-w-md text-muted`}>
-            24/7 live chat with the team who built it.
+            Fast email & live chat replies from the team who built it.
           </p>
           <div className={`mt-8 rounded-[28px] bg-white p-5 hairline`}>
             <div
@@ -1585,7 +1749,13 @@ function Faq() {
                 href={SUPPORT_MAILTO}
                 className={`btn-dark mt-4 inline-flex w-full`}
               >
-                Chat with us
+                Email support
+              </a>
+              <a
+                href={SUPPORT_MAILTO}
+                className={`mt-3 block text-center text-sm font-semibold text-ember`}
+              >
+                {SUPPORT_EMAIL}
               </a>
             </div>
           </div>
@@ -1653,6 +1823,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Reviews />
         <Features />
         <Calculator />
         <Rules />

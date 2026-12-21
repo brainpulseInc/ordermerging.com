@@ -2,7 +2,7 @@ import LegalLayout from "./LegalLayout";
 
 export default function Privacy() {
   return (
-    <LegalLayout title="Privacy Notice" updated="Last updated December 11th, 2025">
+    <LegalLayout title="Privacy Notice" updated="Last updated December 21st, 2026">
       <section className="space-y-4">
         <p>
           Welcome to ordermerging.com, a website (the &quot;Website&quot;) owned and
@@ -21,9 +21,9 @@ export default function Privacy() {
           the simple and familiar Shopify UI and concepts.
         </p>
         <p>
-          This Notice does not apply to Brio Applications. For the privacy
-          practices related to the Applications, you should read Brio&apos;s other
-          privacy notice.
+          This Notice covers the marketing Website at ordermerging.com. The Order
+          Merging Shopify app processes merchant and order data inside Shopify.
+          For questions about app data, contact us at the address below.
         </p>
       </section>
 
@@ -33,40 +33,14 @@ export default function Privacy() {
         </h2>
         <div className="space-y-2">
           <h3 className="font-bold text-ink">
-            When you use the &quot;contact us&quot; form, we collect your full
-            name, e-mail address, phone number, and your store&apos;s URL.
+            When you email us, we collect the information you choose to send.
           </h3>
           <p>
-            Information request. When you submit a request for information through
-            the Website by filling in a &quot;contact us&quot; form, we collect
-            your full name, e-mail address, phone number and your store&apos;s URL.
-            When you ask for information through our chat option, we collect the
-            information you choose to provide. When you sign up for our mailing
-            list, we collect your email address.
-          </p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-bold text-ink">
-            When you sign up to the Website, we collect your email address and
-            password.
-          </h3>
-          <p>
-            Sign Up. If you wish to comment on our blog posts, you must sign up to
-            the Website. When you sign up to the Website, we collect your email
-            address and password. You may also sign up to the Website with your
-            Facebook or Google account. When you sign up to the Website with a
-            third-party account, you allow us access to your profile information
-            from the applicable third party.
-          </p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-bold text-ink">
-            When you sign up to our affiliate program, we collect your full name,
-            e-mail address and password.
-          </h3>
-          <p>
-            Affiliate Sign Up. If you sign up to our affiliate program, we collect
-            your full name, e-mail address and password.
+            If you contact us by email at support@briocommerce.com or
+            support@ordermerging.com, we collect your email address and any
+            details you include, such as your name or store URL. The Website
+            does not have a contact form, blog, mailing-list signup, or
+            affiliate program.
           </p>
         </div>
         <div className="space-y-2">
@@ -75,9 +49,8 @@ export default function Privacy() {
           </h3>
           <p>
             You do not have a legal duty to provide the above information.
-            However, you will not be able to contact us through the Website, sign
-            up for our mailing list, comment on our blog posts, or join our
-            affiliate program without providing the above information.
+            However, we cannot reply to a support request without an email
+            address and the details you choose to share.
           </p>
         </div>
         <div className="space-y-2">
@@ -90,12 +63,13 @@ export default function Privacy() {
         </div>
         <div className="space-y-2">
           <h3 className="font-bold text-ink">
-            We collect analytic information about your use of the Website.
+            We collect technical information needed to serve the Website.
           </h3>
           <p>
-            Analytics. When you access the Website, we use third party analytics
-            tools, such as Google Analytics and Facebook Pixel, to automatically
-            collect aggregated information about your use of the Website.
+            Hosting and fonts. The Website is a static marketing site. Our
+            hosting provider may log standard request data such as IP address,
+            browser type, and pages requested. We load fonts from Google Fonts,
+            which may receive your IP address when the font files are requested.
           </p>
         </div>
       </section>
@@ -112,30 +86,9 @@ export default function Privacy() {
             To provide you information and communicate with you.
           </h3>
           <p>
-            We process your Information request data to enable communication with
-            you and provide you with the requested information. The legal basis
-            under EU law for processing your Information data is your explicit
-            consent.
-          </p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-bold text-ink">
-            To enable you to comment on our blog posts.
-          </h3>
-          <p>
-            We process your Sign-Up information to enable you to comment on our
-            blog posts. The legal basis under EU law for processing your
-            Information data is your explicit consent.
-          </p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-bold text-ink">
-            To provide you access to our affiliate program.
-          </h3>
-          <p>
-            We process your Affiliate sign Up information to provide you access to
-            our affiliate program. The legal basis under EU law for processing
-            your Information data is your explicit consent.
+            We process the information you send us by email to communicate with
+            you and provide the requested information. The legal basis under EU
+            law for processing this data is your explicit consent.
           </p>
         </div>
         <div className="space-y-2">
@@ -150,13 +103,12 @@ export default function Privacy() {
         </div>
         <div className="space-y-2">
           <h3 className="font-bold text-ink">
-            To develop and improve the Website.
+            To operate and improve the Website.
           </h3>
           <p>
-            We process your Analytics Information to understand how users interact
-            with the Website so that we can personalize, develop and improve the
-            Website. The legal basis under EU law for processing your Analytics
-            Information is our legitimate interest in developing and improving our
+            We process hosting and technical request data to keep the Website
+            available and to understand how it is used. The legal basis under EU
+            law is our legitimate interest in operating and improving the
             Website.
           </p>
         </div>
@@ -178,11 +130,11 @@ export default function Privacy() {
           </h3>
           <p>
             We will share your personal information with our service providers,
-            who assist us with the internal operations of our Website and other
-            aspects of our business. These companies are authorized to use your
-            personal information only as necessary to provide these services to us
-            and not for their own promotional purposes. The service providers we
-            use are: Wix, WordPress, PoptIn, OneSignal, Crisp, Klaviyo.
+            who assist us with hosting and operating the Website. These
+            companies are authorized to use your personal information only as
+            necessary to provide these services to us and not for their own
+            promotional purposes. Current providers include our website host and
+            Google Fonts.
           </p>
         </div>
         <div className="space-y-2">
@@ -238,22 +190,13 @@ export default function Privacy() {
         </div>
         <div className="space-y-2">
           <h3 className="font-bold text-ink">
-            We use our own and third-party cookies for Website analytic and
-            marketing purposes.
+            The marketing Website does not set advertising cookies.
           </h3>
-          <p>We use cookies for two purposes as explained below:</p>
           <p>
-            <strong className="text-ink">Analytics.</strong> Analytics cookies
-            operated by third parties, such as Google, Facebook, Quora, Bing,
-            Reddit, Pinterest, Twitter, LinkedIn, and Adroll that assist us in
-            understanding how users interact with our Website by collecting data
-            that in itself does not directly identify you.
-          </p>
-          <p>
-            <strong className="text-ink">Marketing.</strong> Cookies operated by
-            third parties, such as Google, OneSignal, Poptin and Facebook. These
-            are used to enable us to show you ads on our Website that are relevant
-            to you.
+            ordermerging.com does not currently use a contact form, blog
+            comments, or an on-site advertising pixel. Your browser or our host
+            may still store strictly necessary technical data required to load
+            the pages.
           </p>
         </div>
         <div className="space-y-2">
@@ -456,8 +399,8 @@ export default function Privacy() {
         <p>
           You may contact us at support@briocommerce.com. If you have any
           questions or requests concerning your personal data or about our privacy
-          practices and policies, you may contact us at support@briocommerce.com,
-          via our live support chat or social media.
+          practices and policies, you may contact us at support@briocommerce.com
+          or support@ordermerging.com.
         </p>
         <p className="font-bold text-ink">Brio Commerce, Inc.</p>
         <p>

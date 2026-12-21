@@ -4,7 +4,7 @@ export default function Terms() {
   return (
     <LegalLayout
       title="Terms and Conditions"
-      updated="Last updated December 11th, 2025"
+      updated="Last updated December 21st, 2026"
     >
       <section className="space-y-4">
         <h2 className="text-xl font-extrabold tracking-tight text-ink">
@@ -39,7 +39,7 @@ export default function Terms() {
         </p>
         <p>
           Users must be at least 18 years old. Persons under 18 are prohibited
-          from registering or using the Site.
+          from using the Site.
         </p>
       </section>
 
@@ -72,14 +72,6 @@ export default function Terms() {
         </h2>
         <p>By using the Site, you represent and warrant that:</p>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>
-            All registration information you submit is true, accurate, current,
-            and complete
-          </li>
-          <li>
-            You will maintain accuracy and promptly update registration
-            information
-          </li>
           <li>You have legal capacity and agree to comply with these Terms</li>
           <li>You are not a minor in your jurisdiction</li>
           <li>
@@ -89,22 +81,6 @@ export default function Terms() {
           <li>You will not use the Site for illegal or unauthorized purposes</li>
           <li>Your use will not violate applicable laws or regulations</li>
         </ol>
-        <p>
-          Providing false, inaccurate, or incomplete information gives Brio the
-          right to suspend or terminate your account and refuse future access.
-        </p>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-ink">
-          User registration
-        </h2>
-        <p>
-          You may be required to register with the Site. You agree to keep your
-          password confidential and accept responsibility for all account
-          activity. Brio reserves the right to remove, reclaim, or change
-          usernames deemed inappropriate, obscene, or objectionable.
-        </p>
       </section>
 
       <section className="space-y-4">
@@ -140,23 +116,13 @@ export default function Terms() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-extrabold tracking-tight text-ink">
-          Free trial
-        </h2>
-        <p>
-          New users who register receive a free trial period. Your account will
-          be charged according to your chosen subscription plan when the trial
-          ends.
-        </p>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-ink">
           Cancellation
         </h2>
         <p>
-          You can cancel your subscription anytime by logging into your account.
-          Cancellation takes effect at the end of your current paid term. For
-          service concerns, email questions@briocommerce.com.
+          Paid Order Merging plans are billed through Shopify. You can cancel a
+          subscription from your Shopify admin. Cancellation takes effect at the
+          end of your current paid term. For service concerns, email
+          questions@briocommerce.com.
         </p>
       </section>
 
@@ -181,7 +147,7 @@ export default function Terms() {
           <li>
             Interfere with, disrupt, or burden the Site or connected networks
           </li>
-          <li>Impersonate another user or use someone else&apos;s username</li>
+          <li>Impersonate another person or misrepresent your identity</li>
           <li>
             Harass, annoy, intimidate, or threaten Brio employees or agents
           </li>
@@ -213,57 +179,6 @@ export default function Terms() {
           <li>Bypass measures preventing or restricting Site access</li>
           <li>Remove copyright or proprietary notices from Content</li>
         </ol>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-ink">
-          User generated contributions
-        </h2>
-        <p>
-          The Site may invite you to contribute to blogs, forums, and other
-          spaces, enabling you to create and share content including text, video,
-          audio, photographs, graphics, and comments (&quot;Contributions&quot;).
-        </p>
-        <p>
-          Contributions may be visible to other users and third-party websites,
-          and are treated as non-confidential.
-        </p>
-        <p>
-          By creating Contributions, you represent and warrant that your
-          Contributions comply with all applicable laws and regulations, do not
-          infringe on any third-party rights, and meet all requirements outlined
-          in these Terms.
-        </p>
-        <p>Violation results in potential termination or suspension of your rights.</p>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-ink">
-          Contribution license
-        </h2>
-        <p>
-          By posting Contributions, you automatically grant Brio an unrestricted,
-          unlimited, irrevocable, perpetual, non-exclusive, transferable,
-          royalty-free, fully-paid, worldwide right and license to host, use,
-          copy, reproduce, disclose, sell, resell, publish, broadcast, archive,
-          publicly perform and display, reformat, translate, transmit, excerpt,
-          and distribute your Contributions for any purpose, commercial or
-          otherwise, and to prepare derivative works.
-        </p>
-        <p>
-          This license applies to any current or future media format or
-          technology and includes use of your name, company name, and trademarks.
-        </p>
-        <p>
-          You waive all moral rights in your Contributions and warrant that moral
-          rights have not been asserted. You retain full ownership of your
-          Contributions and associated intellectual property rights.
-        </p>
-        <p>
-          Brio is not liable for any statements in your Contributions. You are
-          solely responsible and agree to exonerate Brio from responsibility
-          regarding your Contributions.
-        </p>
       </section>
 
       <section className="space-y-4">
@@ -301,8 +216,7 @@ export default function Terms() {
             Take appropriate legal action, including reporting violators to law
             enforcement
           </li>
-          <li>Refuse, restrict, limit, or disable any Contributions</li>
-          <li>Remove excessive or burdensome files and content</li>
+          <li>Remove content that violates these Terms</li>
           <li>
             Otherwise manage the Site to protect rights and ensure proper
             functioning
@@ -315,9 +229,10 @@ export default function Terms() {
           Privacy policy
         </h2>
         <p>
-          Brio cares about data privacy and security. Review the Privacy Policy
-          at https://www.brio.io/privacy. By using the Site, you agree to be
-          bound by the Privacy Policy, which is incorporated into these Terms.
+          Brio cares about data privacy and security. Review the Privacy Notice
+          at https://ordermerging.com/privacy. By using the Site, you agree to
+          be bound by the Privacy Notice, which is incorporated into these
+          Terms.
         </p>
         <p>
           The Site is hosted in Canada. If you access from regions with different
@@ -337,12 +252,7 @@ export default function Terms() {
           no reason, including breach of these Terms or applicable law.
         </p>
         <p>
-          Brio may terminate your use, participation, or account and delete
-          content at any time without warning.
-        </p>
-        <p>
-          If your account is terminated, you are prohibited from registering a
-          new account under your name, fake names, or third-party names.
+          Brio may terminate your use of the Site at any time without warning.
         </p>
         <p>
           In addition to termination or suspension, Brio reserves the right to
@@ -444,7 +354,7 @@ export default function Terms() {
           subsidiaries, affiliates, officers, agents, partners, and employees,
           from any loss, damage, liability, claim, or demand, including
           reasonable attorneys&apos; fees, made by third parties due to or
-          arising from your Contributions, Site use, breach of these Terms,
+          arising from your Site use, breach of these Terms,
           breach of your representations or warranties, violation of third-party
           rights, or any harmful act toward other Site users.
         </p>
@@ -473,8 +383,8 @@ export default function Terms() {
           Electronic communications, transactions, and signatures
         </h2>
         <p>
-          Site visits, emails, and online forms constitute electronic
-          communications. You consent to receive electronic communications and
+          Site visits and emails constitute electronic communications. You
+          consent to receive electronic communications and
           agree that agreements, notices, disclosures, and other communications
           provided electronically satisfy legal writing requirements.
         </p>
