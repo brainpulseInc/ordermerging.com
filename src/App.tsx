@@ -1,4 +1,6 @@
 import React from "react";
+import { LanguageSwitcher, useI18n } from "./i18n";
+import { interpolate } from "./locales";
 
 const SHOPIFY_APP_URL = "https://apps.shopify.com/order-merging";
 const SHOPIFY_REVIEWS_URL = "https://apps.shopify.com/order-merging#adp-reviews";
@@ -8,21 +10,6 @@ const SUPPORT_EMAIL = "support@ordermerging.com";
 const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}`;
 const PRIVACY_PATH = "/privacy";
 const TERMS_PATH = "/terms";
-const NAV_LINKS = [
-  { href: "#features", label: "Features" },
-  { href: "#rules", label: "Rules" },
-  { href: "#ai", label: "AI & MCP" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
-const FEATURE_CHIPS = [
-  "Zero duplicate revenue",
-  "Shopify Flow ready",
-  "Order notes & tags",
-  "Auto-refund shipping",
-  "Unified tracking",
-  "Merge history",
-];
 const CHART_HEIGHTS = [28, 34, 31, 42, 48, 46, 58, 63, 71, 78, 86, 100];
 
 function assetUrl(path) {
@@ -30,21 +17,21 @@ function assetUrl(path) {
 }
 
 function Features() {
+  const { t } = useI18n();
   return (
     <section id={`features`} className={`px-4 py-16 sm:px-6`}>
       <div className={`mx-auto max-w-6xl`}>
         <p className={`text-xs font-bold tracking-[0.18em] text-muted`}>
-          WHY SELLERS CHOOSE ORDER MERGING
+          {t.featuresEyebrow}
         </p>
         <h2
           className={`mt-3 max-w-2xl text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-4xl`}
         >
-          Why sellers choose <span className={`text-ember`}>Order Merging.</span>
+          {t.featuresTitle}{" "}
+          <span className={`text-ember`}>{t.featuresTitleAccent}</span>
         </h2>
         <p className={`mt-3 max-w-2xl text-muted`}>
-          Every merge feature. One flat price. Merge to the original order or
-          create a new consolidated order. Paid orders only, on a schedule or on
-          demand.
+          {t.featuresLead}
         </p>
         <div className={`features-bento`}>
           <article
@@ -56,13 +43,13 @@ function Features() {
             <p
               className={`relative text-[11px] font-bold tracking-[0.16em] text-white/55`}
             >
-              ALL-IN-ONE AUTOMATION
+              {t.allInOne}
             </p>
             <h3
               className={`relative mt-8 text-3xl font-extrabold leading-tight tracking-[-0.04em]`}
             >
-              Every merge feature.
-              <span className={`block text-ember`}>One flat price.</span>
+              {t.everyFeature}
+              <span className={`block text-ember`}>{t.oneFlatPrice}</span>
             </h3>
           </article>
           <article
@@ -75,16 +62,16 @@ function Features() {
                 <p
                   className={`text-4xl font-extrabold tracking-tight text-ember`}
                 >
-                  Multi → 1
+                  {t.multiToOne}
                 </p>
                 <p className={`mt-1 text-lg font-bold text-ink`}>
-                  one shipment
+                  {t.oneShipment}
                 </p>
               </div>
               <div
                 className={`grid flex-1 gap-2 sm:grid-cols-2 lg:grid-cols-3`}
               >
-                {FEATURE_CHIPS.map((e) => (
+                {t.featureChips.map((e) => (
                   <span
                     key={e}
                     className={`inline-flex items-center gap-2 rounded-full bg-[#faf9f7] px-3 py-2 text-sm font-semibold text-ink hairline`}
@@ -105,10 +92,11 @@ function Features() {
               ✉
             </span>
             <h3 className={`mt-4 text-2xl font-extrabold tracking-tight`}>
-              Real people<span className={`block text-ember`}>on chat</span>
+              {t.realPeopleChat}
+              <span className={`block text-ember`}>{t.onChat}</span>
             </h3>
             <p className={`mt-2 text-sm text-muted`}>
-              24/7 support from the team.
+              {t.support247Team}
             </p>
           </article>
           <article
@@ -117,22 +105,22 @@ function Features() {
             <h3
               className={`text-3xl font-extrabold leading-tight tracking-[-0.04em]`}
             >
-              $9/mo flat
-              <span className={`block text-ember`}>for all order volumes.</span>
+              {t.flatForVolumes}
+              <span className={`block text-ember`}>{t.forAllVolumes}</span>
             </h3>
             <p
               className={`mt-4 inline-flex items-center gap-2 text-sm font-bold text-ink`}
             >
-              <span className={`text-ember`}>+</span> No volume tiers
+              <span className={`text-ember`}>+</span> {t.noVolumeTiers}
             </p>
           </article>
           <article
             className={`card-lift features-setup rounded-[28px] bg-white p-5 hairline`}
           >
             <p className={`text-4xl font-extrabold tracking-tight text-ember`}>
-              1 min
+              {t.oneMin}
             </p>
-            <p className={`font-bold text-ink`}>setup</p>
+            <p className={`font-bold text-ink`}>{t.setup}</p>
           </article>
           <article
             className={`card-lift features-shopify flex items-center justify-center rounded-[28px] bg-white p-5 hairline`}
@@ -145,35 +133,35 @@ function Features() {
                 alt={``}
                 className={`h-4 w-4`}
               />
-              Built for Shopify
-            </span>
+                {t.builtForShopify}
+              </span>
           </article>
           <article
             className={`card-lift features-flow rounded-[28px] bg-white p-6 hairline`}
           >
             <h3 className={`text-xl font-extrabold tracking-tight`}>
-              Shopify Flow <span className={`text-ember`}>hold template</span>
+              {t.flowHold} <span className={`text-ember`}>{t.holdTemplate}</span>
             </h3>
             <p className={`mt-1 text-sm text-muted`}>
-              Hold orders before fulfillment. Ready-to-use templates included.
+              {t.holdHelp}
             </p>
             <div className={`mt-5 flex flex-wrap items-center gap-2`}>
               <span
                 className={`rounded-full bg-[#fff1ea] px-3 py-1.5 text-xs font-bold text-ember`}
               >
-                Hold 2h
+                {t.hold2h}
               </span>
               <span className={`text-muted`}>→</span>
               <span
                 className={`rounded-full bg-[#fff1ea] px-3 py-1.5 text-xs font-bold text-ember`}
               >
-                Merge
+                {t.merge}
               </span>
               <span className={`text-muted`}>→</span>
               <span
                 className={`rounded-full bg-obsidian px-3 py-1.5 text-xs font-bold text-white`}
               >
-                Release ✓
+                {t.release}
               </span>
             </div>
           </article>
@@ -181,8 +169,8 @@ function Features() {
             className={`card-lift features-ai rounded-[28px] bg-white p-6 hairline`}
           >
             <h3 className={`text-xl font-extrabold tracking-tight`}>
-              Ask your <span className={`text-ember`}>AI</span> about your
-              orders
+              {t.askAiOrders} <span className={`text-ember`}>{t.aiWord}</span>{" "}
+              {t.aboutOrders}
             </h3>
             <div className={`mt-5 flex flex-wrap gap-2`}>
               {[`Claude`, `ChatGPT`, `Sidekick`].map((e) => (
@@ -200,12 +188,13 @@ function Features() {
           >
             <div className={`flex items-start justify-between gap-3`}>
               <h3 className={`text-xl font-extrabold tracking-tight`}>
-                Analytics<span className={`block text-ember`}>built in</span>
+                {t.analytics}
+                <span className={`block text-ember`}>{t.builtIn}</span>
               </h3>
               <p className={`text-right text-xs text-muted`}>
-                Shipping saved (last 30 days)
+                {t.saved30}
                 <span className={`mt-1 block text-sm font-extrabold text-save`}>
-                  Total: $1,482
+                  {t.totalSaved}
                 </span>
               </p>
             </div>
@@ -258,9 +247,9 @@ function Features() {
                 <p
                   className={`text-4xl font-extrabold tracking-tight text-ember`}
                 >
-                  Free forever
+                  {t.freeForever}
                 </p>
-                <p className={`text-xl font-bold`}>manual merges</p>
+                <p className={`text-xl font-bold`}>{t.manualMerges}</p>
               </div>
             </div>
           </article>
@@ -269,15 +258,20 @@ function Features() {
     </section>
   );
 }
-function formatCurrency(e) {
-  return new Intl.NumberFormat(`en-US`, {
+function formatCurrency(e, locale = `en-US`) {
+  return new Intl.NumberFormat(locale, {
     style: `currency`,
     currency: `USD`,
     maximumFractionDigits: e >= 100 ? 0 : 2,
   }).format(e);
 }
+function localeTag(lang) {
+  return lang === `pt-BR` ? `pt-BR` : lang;
+}
 function Calculator() {
-  let [e, t] = React.useState(1200),
+  const { t, lang } = useI18n();
+  const money = (value) => formatCurrency(value, localeTag(lang));
+  let [e, setOrders] = React.useState(1200),
     [n, r] = React.useState(6),
     [i, a] = React.useState(11),
     o = React.useMemo(() => {
@@ -299,32 +293,30 @@ function Calculator() {
       >
         <div className={`max-w-2xl`}>
           <p className={`text-xs font-bold tracking-[0.18em] text-muted`}>
-            SHIPPING SAVINGS
+            {t.calcEyebrow}
           </p>
           <h2
             className={`mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl`}
           >
-            Calculate your savings
+            {t.calcTitle}
           </h2>
           <p className={`mt-3 text-muted`}>
-            Estimate how much extra postage you can avoid when the same buyer
-            places more than one order before you ship. This is a planning
-            estimate, not a guarantee.
+            {t.calcLead}
           </p>
         </div>
         <div className={`mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]`}>
           <div className={`space-y-7`}>
             <RangeField
-              label={`Monthly orders`}
+              label={t.monthlyOrders}
               value={e}
               min={100}
               max={2e4}
               step={50}
-              display={e.toLocaleString()}
-              onChange={t}
+              display={e.toLocaleString(localeTag(lang))}
+              onChange={setOrders}
             />
             <RangeField
-              label={`Orders from repeat or same-day buyers`}
+              label={t.repeatOrders}
               value={n}
               min={1}
               max={15}
@@ -333,35 +325,34 @@ function Calculator() {
               onChange={r}
             />
             <RangeField
-              label={`Average shipping label cost`}
+              label={t.labelCost}
               value={i}
               min={4}
               max={35}
               step={1}
-              display={formatCurrency(i)}
+              display={money(i)}
               onChange={a}
             />
             <p className={`text-sm text-muted`}>
-              Assumes those repeat orders usually arrive in pairs, so each merge
-              avoids one extra label.
+              {t.calcAssume}
             </p>
           </div>
           <div className={`rounded-[28px] bg-obsidian p-6 text-white`}>
             <p className={`text-xs font-bold tracking-[0.16em] text-white/55`}>
-              LIVE READOUT
+              {t.liveReadout}
             </p>
             <div className={`mt-5 space-y-4`}>
               <ReadoutRow
-                label={`Estimated monthly shipping saved`}
-                value={formatCurrency(o.monthlySaved)}
+                label={t.monthlySaved}
+                value={money(o.monthlySaved)}
               />
               <ReadoutRow
-                label={`Annual shipping saved`}
-                value={formatCurrency(o.annualSaved)}
+                label={t.annualSaved}
+                value={money(o.annualSaved)}
               />
               <ReadoutRow
-                label={`Net vs. the $9/month Pro plan`}
-                value={formatCurrency(o.netAnnual)}
+                label={t.netVsPro}
+                value={money(o.netAnnual)}
                 accent={!0}
               />
             </div>
@@ -369,13 +360,14 @@ function Calculator() {
               className={`mt-6 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold text-[#86efac]`}
             >
               {o.mergesToPay === 1
-                ? `Pays for itself in 1 merge`
-                : `Pays for itself in ${o.mergesToPay} merges`}
+                ? t.paysOne
+                : interpolate(t.paysMany, { n: o.mergesToPay })}
             </p>
             <p className={`mt-3 text-xs text-white/50`}>
-              About {Math.round(o.labelsAvoided).toLocaleString()} extra{" "}
-              {Math.round(o.labelsAvoided) === 1 ? `label` : `labels`} avoided
-              each month at these settings.
+              {interpolate(
+                Math.round(o.labelsAvoided) === 1 ? t.labelsOne : t.labelsMany,
+                { n: Math.round(o.labelsAvoided).toLocaleString(localeTag(lang)) },
+              )}
             </p>
             <a
               href={SHOPIFY_APP_URL}
@@ -383,7 +375,7 @@ function Calculator() {
               target={`_blank`}
               rel={`noreferrer`}
             >
-              Install Free on Shopify
+              {t.installFree}
             </a>
           </div>
         </div>
@@ -400,10 +392,11 @@ function RangeField({
   display: a,
   onChange: o,
 }) {
+  const { lang } = useI18n();
   return (
-    <label className={`block`}>
+    <label className={`block min-w-0`}>
       <span className={`mb-3 flex items-center justify-between gap-3`}>
-        <span className={`text-sm font-bold text-ink`}>{e}</span>
+        <span className={`min-w-0 text-sm font-bold text-ink`}>{e}</span>
         <span
           className={`rounded-full bg-[#fff1ea] px-3 py-1 text-sm font-extrabold text-ember`}
         >
@@ -422,8 +415,8 @@ function RangeField({
       <span
         className={`mt-2 flex justify-between text-xs font-semibold text-muted`}
       >
-        <span>{n.toLocaleString()}</span>
-        <span>{r.toLocaleString()}</span>
+        <span>{n.toLocaleString(localeTag(lang))}</span>
+        <span>{r.toLocaleString(localeTag(lang))}</span>
       </span>
     </label>
   );
@@ -443,6 +436,7 @@ function ReadoutRow({ label: e, value: t, accent: n = !1 }) {
   );
 }
 function Footer() {
+  const { t } = useI18n();
   return (
     <footer className={`px-4 pb-10 sm:px-6`}>
       <div
@@ -453,12 +447,12 @@ function Footer() {
         >
           <div>
             <p className={`text-sm font-bold tracking-[0.16em] text-white/50`}>
-              READY WHEN YOU ARE
+              {t.readyEyebrow}
             </p>
             <h2
               className={`mt-3 max-w-xl text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl`}
             >
-              Stop paying twice to ship to the same buyer.
+              {t.heroSub}
             </h2>
           </div>
           <a
@@ -467,7 +461,7 @@ function Footer() {
             target={`_blank`}
             rel={`noreferrer`}
           >
-            Install Free on Shopify
+            {t.installFree}
           </a>
         </div>
       </div>
@@ -482,15 +476,14 @@ function Footer() {
           />
           <div>
             <p>
-              Order Merging by{" "}
+              {t.footerBy}{" "}
               <span className={`font-bold text-ink`}>Brio Commerce Inc.</span>
             </p>
             <p className={`mt-1 text-xs`}>
               © 2026 Order Merging · Brio Commerce Inc.
             </p>
             <p className={`mt-1 max-w-md text-xs`}>
-              Available in English, French, Dutch, German, Italian, Spanish, and
-              Portuguese (Brazil).
+              {t.languagesLine}
             </p>
           </div>
         </div>
@@ -501,7 +494,7 @@ function Footer() {
             rel={`noreferrer`}
             className={`hover:text-ink`}
           >
-            Shopify App Store
+            {t.shopifyStore}
           </a>
           <a
             href={HELP_CENTER_URL}
@@ -509,13 +502,13 @@ function Footer() {
             rel={`noreferrer`}
             className={`hover:text-ink`}
           >
-            Help center
+            {t.helpCenter}
           </a>
           <a href={PRIVACY_PATH} className={`hover:text-ink`}>
-            Privacy
+            {t.privacy}
           </a>
           <a href={TERMS_PATH} className={`hover:text-ink`}>
-            Terms
+            {t.terms}
           </a>
         </div>
       </div>
@@ -523,7 +516,15 @@ function Footer() {
   );
 }
 function Header() {
-  let [e, t] = React.useState(!1),
+  const { t } = useI18n();
+  const navLinks = [
+    { href: "#features", label: t.navFeatures },
+    { href: "#rules", label: t.navRules },
+    { href: "#ai", label: t.navAi },
+    { href: "#pricing", label: t.navPricing },
+    { href: "#faq", label: t.navFaq },
+  ];
+  let [e, setOpen] = React.useState(!1),
     [n, r] = React.useState(!1);
   return (
     React.useEffect(() => {
@@ -552,14 +553,14 @@ function Header() {
         <div
           className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6`}
         >
-          <a href={`#top`} className={`flex items-center gap-2.5`}>
+          <a href={`#top`} className={`flex min-w-0 items-center gap-2.5`}>
             <img
               src={assetUrl(`order-merging-icon.jpg`)}
               alt={``}
-              className={`h-9 w-9 rounded-xl object-cover hairline`}
+              className={`h-9 w-9 shrink-0 rounded-xl object-cover hairline`}
             />
             <span
-              className={`whitespace-nowrap text-[15px] font-extrabold tracking-tight text-ink`}
+              className={`truncate text-[15px] font-extrabold tracking-tight text-ink`}
             >
               Order Merging
             </span>
@@ -568,7 +569,7 @@ function Header() {
             className={`hidden items-center gap-6 md:flex`}
             aria-label={`Primary`}
           >
-            {NAV_LINKS.map((e) => (
+            {navLinks.map((e) => (
               <a
                 key={e.href}
                 href={e.href}
@@ -579,21 +580,22 @@ function Header() {
             ))}
           </nav>
           <div className={`flex items-center gap-2`}>
+            <LanguageSwitcher />
             <a
               href={SHOPIFY_APP_URL}
               className={`btn-primary hidden !px-4 !py-2.5 text-sm sm:inline-flex`}
               target={`_blank`}
               rel={`noreferrer`}
             >
-              Install Free on Shopify
+              {t.installFree}
             </a>
             <button
               type={`button`}
               className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e6e1d8] bg-white md:hidden`}
               aria-expanded={e}
               aria-controls={`mobile-nav`}
-              aria-label={e ? `Close menu` : `Open menu`}
-              onClick={() => t((e) => !e)}
+              aria-label={e ? t.menuClose : t.menuOpen}
+              onClick={() => setOpen((e) => !e)}
             >
               <span className={`sr-only`}>Menu</span>
               <span className={`flex flex-col gap-1.5`}>
@@ -616,12 +618,12 @@ function Header() {
             className={`border-t border-[#e6e1d8] bg-[#faf9f7] px-4 py-4 md:hidden`}
           >
             <nav className={`flex flex-col gap-3`} aria-label={`Mobile`}>
-              {NAV_LINKS.map((e) => (
+              {navLinks.map((e) => (
                 <a
                   key={e.href}
                   href={e.href}
                   className={`rounded-xl px-2 py-2 text-base font-semibold text-ink`}
-                  onClick={() => t(!1)}
+                  onClick={() => setOpen(!1)}
                 >
                   {e.label}
                 </a>
@@ -631,9 +633,9 @@ function Header() {
                 className={`btn-primary mt-2 inline-flex text-sm`}
                 target={`_blank`}
                 rel={`noreferrer`}
-                onClick={() => t(!1)}
+                onClick={() => setOpen(!1)}
               >
-                Install Free on Shopify
+                {t.installFree}
               </a>
             </nav>
           </div>
@@ -656,36 +658,25 @@ function Toggle({ checked: e, onChange: t, label: n }) {
     </button>
   );
 }
-var ae = [
-  {
-    id: `#1019`,
-    time: `9:14 AM · 1 item`,
-    color: `#f0a07a`,
-  },
-  {
-    id: `#1020`,
-    time: `11:02 AM · 2 items`,
-    color: `#e38ab0`,
-  },
-  {
-    id: `#1021`,
-    time: `4:37 PM · 1 item`,
-    color: `#b7a4ea`,
-  },
-];
 function HeroPreview() {
-  let [e, t] = React.useState(0),
+  const { t, lang } = useI18n();
+  const orders = [
+    { id: `#1019`, time: `9:14 AM · ${t.itemOne}`, color: `#f0a07a` },
+    { id: `#1020`, time: `11:02 AM · ${t.itemTwo}`, color: `#e38ab0` },
+    { id: `#1021`, time: `4:37 PM · ${t.itemOne}`, color: `#b7a4ea` },
+  ];
+  let [e, setStep] = React.useState(0),
     [n, r] = React.useState(!0),
     [i, a] = React.useState(0);
   return (
     React.useEffect(() => {
       let e = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches
-        ? [window.setTimeout(() => t(3), 0)]
+        ? [window.setTimeout(() => setStep(3), 0)]
         : [
-            window.setTimeout(() => t(0), 0),
-            window.setTimeout(() => t(1), 500),
-            window.setTimeout(() => t(2), 1400),
-            window.setTimeout(() => t(3), 2300),
+            window.setTimeout(() => setStep(0), 0),
+            window.setTimeout(() => setStep(1), 500),
+            window.setTimeout(() => setStep(2), 1400),
+            window.setTimeout(() => setStep(3), 2300),
           ];
       return () => e.forEach((e) => window.clearTimeout(e));
     }, [i]),
@@ -695,44 +686,44 @@ function HeroPreview() {
       >
         <div className={`mb-5 flex items-center justify-between gap-3`}>
           <p
-            className={`flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-white/70`}
+            className={`hero-preview-label flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-white/70`}
           >
-            <span className={`live-dot h-2 w-2 rounded-full bg-ember`} />
-            LIVE AUTO-MERGE · AVA MARTIN
+            <span className={`live-dot h-2 w-2 shrink-0 rounded-full bg-ember`} />
+            {t.liveAutoMerge}
           </p>
           <button
             type={`button`}
             onClick={() => a((e) => e + 1)}
-            className={`rounded-full border border-white/10 px-3 py-1 text-[11px] font-semibold text-white/70 transition hover:border-white/25 hover:text-white`}
+            className={`hero-preview-replay rounded-full border border-white/10 px-3 py-1 text-[11px] font-semibold text-white/70 transition hover:border-white/25 hover:text-white`}
           >
-            Replay
+            {t.replay}
           </button>
         </div>
         <div
           className={`relative grid items-center gap-5 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]`}
         >
           <div className={`space-y-3`}>
-            {ae.map((t, n) => (
+            {orders.map((order, n) => (
               <div
-                key={t.id}
+                key={order.id}
                 className={`flex items-center justify-between rounded-2xl border border-white/8 bg-white/5 px-3 py-3 transition duration-500 ${e > n ? `translate-x-1 opacity-100` : `opacity-70`}`}
               >
                 <div className={`flex items-center gap-3`}>
                   <span
                     className={`h-9 w-9 shrink-0 rounded-xl`}
                     style={{
-                      background: t.color,
+                      background: order.color,
                     }}
                   />
                   <div>
-                    <p className={`text-sm font-bold text-white`}>{t.id}</p>
-                    <p className={`text-xs text-white/50`}>{t.time}</p>
+                    <p className={`text-sm font-bold text-white`}>{order.id}</p>
+                    <p className={`text-xs text-white/50`}>{order.time}</p>
                   </div>
                 </div>
                 <span
-                  className={`rounded-full bg-[#1f3d2a] px-2.5 py-1 text-[11px] font-bold text-[#86efac]`}
+                  className={`paid-pill rounded-full bg-[#1f3d2a] px-2.5 py-1 text-[11px] font-bold text-[#86efac]`}
                 >
-                  Paid
+                  {t.paid}
                 </span>
               </div>
             ))}
@@ -742,12 +733,12 @@ function HeroPreview() {
           >
             <div className={`mb-3 flex items-center justify-between gap-2`}>
               <p className={`text-xs font-semibold text-muted`}>
-                Merged shipment
+                {t.mergedShipment}
               </p>
               <span
                 className={`whitespace-nowrap rounded-full bg-[#fff1ea] px-2 py-1 text-[11px] font-bold text-ember`}
               >
-                AI Verified
+                {t.aiVerified}
               </span>
             </div>
             <p className={`text-lg font-extrabold tracking-tight`}>#1021</p>
@@ -758,39 +749,39 @@ function HeroPreview() {
                 3 → 1
               </p>
               <p className={`pb-1 text-right text-xs font-semibold text-muted`}>
-                one box, one label
+                {t.oneBox}
               </p>
             </div>
             <div
               className={`mt-4 flex items-center justify-between gap-3 border-t border-[#efeae3] pt-3 text-sm`}
             >
-              <span className={`text-muted`}>Shipping saved</span>
-              <span className={`font-extrabold text-save`}>$22.00</span>
+              <span className={`text-muted`}>{t.shippingSaved}</span>
+              <span className={`font-extrabold text-save`}>{formatCurrency(22, localeTag(lang))}</span>
             </div>
             <div className={`health-pill mt-3`}>
-              <p>Safeguards</p>
-              <p>Zero duplicate revenue · Stock synced ✓</p>
+              <p>{t.safeguards}</p>
+              <p>{t.safeguardsDetail}</p>
             </div>
             <div
               className={`mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[#faf9f7] px-3 py-2.5`}
             >
               <span className={`text-sm font-semibold`}>
-                Refund extra shipping
+                {t.refundExtra}
               </span>
               <Toggle
                 checked={n}
                 onChange={r}
-                label={`Refund extra shipping`}
+                label={t.refundExtra}
               />
             </div>
             <p className={`mt-2 text-xs text-muted`}>
               {n
-                ? `Duplicate shipping is refunded to Ava after the merge.`
-                : `Shipping stays as charged. You can refund it later.`}
+                ? t.refundOn
+                : t.refundOff}
             </p>
             <div className={`mt-3 flex items-center justify-between text-xs`}>
               <span className={`text-muted`}>#1019 · #1020</span>
-              <span className={`font-bold text-save`}>Archived ✓</span>
+              <span className={`font-bold text-save`}>{t.archived}</span>
             </div>
           </div>
         </div>
@@ -798,21 +789,15 @@ function HeroPreview() {
     )
   );
 }
-var se = [
-  `Never pay for the basics — free manual merges forever`,
-  `$9/mo flat for Autopilot & AI (never priced by volume)`,
-  `1-click, Autopilot, or rules — approve before merging`,
-  `Preserves order notes, tags & discounts`,
-  `Shopify Flow support & ready-to-use templates`,
-];
 function Hero() {
+  const { t } = useI18n();
   return (
     <section id={`top`} className={`site-grid relative overflow-hidden`}>
       <div
         className={`mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-16`}
       >
         <div>
-          <div className={`mb-5 flex flex-nowrap items-center gap-2`}>
+          <div className={`mb-5 flex flex-wrap items-center gap-2`}>
             <span
               className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#eef7fb] px-2.5 py-1.5 text-[11px] font-bold text-[#0b6a94] sm:px-3 sm:text-xs`}
             >
@@ -821,45 +806,44 @@ function Hero() {
                 alt={``}
                 className={`h-3.5 w-3.5`}
               />
-              Built for Shopify
+              {t.builtForShopify}
             </span>
             <span
               className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#fff1ea] px-2.5 py-1.5 text-[11px] font-bold text-ember sm:px-3 sm:text-xs`}
             >
-              AI-Powered
+              {t.aiPowered}
             </span>
           </div>
           <h1
-            className={`max-w-xl text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.05em] text-ink sm:text-6xl`}
+            className={`hero-title max-w-xl text-[2.15rem] font-extrabold leading-[0.95] tracking-[-0.05em] text-ink sm:text-6xl`}
           >
-            Merge orders
-            <span className={`mt-1 block text-ember`}>on Autopilot.</span>
+            {t.heroTitle}
+            <span className={`mt-1 block text-ember`}>{t.heroTitleAccent}</span>
           </h1>
           <p className={`mt-5 max-w-lg text-lg text-muted sm:text-xl`}>
-            Stop paying twice to ship to the same buyer.
+            {t.heroSub}
           </p>
           <p className={`mt-2 max-w-lg text-sm font-semibold text-ink sm:text-[15px]`}>
-            Built for repeat-buyer DTC, B2B, and flash-sale Shopify stores —
-            nothing auto-merges without your approval.
+            {t.heroAudience}
           </p>
           <div className={`hero-ctas mt-7`}>
             <a
               href={SHOPIFY_APP_URL}
-              className={`btn-primary inline-flex whitespace-nowrap`}
+              className={`btn-primary inline-flex`}
               target={`_blank`}
               rel={`noreferrer`}
             >
-              Install Free on Shopify
+              {t.installFree}
             </a>
             <a
               href={`#calculator`}
-              className={`btn-secondary inline-flex whitespace-nowrap`}
+              className={`btn-secondary inline-flex`}
             >
-              Calculate your savings
+              {t.calculateSavings}
             </a>
           </div>
           <ul className={`mt-8 space-y-3`}>
-            {se.map((e) => (
+            {t.heroBullets.map((e) => (
               <li
                 key={e}
                 className={`flex items-start gap-3 text-[15px] font-semibold text-ink`}
@@ -922,11 +906,12 @@ var REVIEWS = [
   },
 ];
 function ReviewStars() {
+  const { t } = useI18n();
   return (
     <span
       className={`inline-flex items-center gap-1`}
       role={`img`}
-      aria-label={`5 out of 5 stars`}
+      aria-label={t.starsLabel}
     >
       {[0, 1, 2, 3, 4].map((e) => (
         <svg
@@ -946,6 +931,7 @@ function ReviewStars() {
   );
 }
 function Reviews() {
+  const { t } = useI18n();
   return (
     <section
       id={`reviews`}
@@ -957,7 +943,7 @@ function Reviews() {
           id={`reviews-heading`}
           className={`text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl`}
         >
-          Trusted by Shopify merchants around the world
+          {t.reviewsHeading}
         </h2>
         <p className={`mt-3 text-center text-sm font-semibold text-muted`}>
           <a
@@ -966,7 +952,7 @@ function Reviews() {
             rel={`noreferrer`}
             className={`text-ember hover:text-ink`}
           >
-            4.5 ★ · 12 reviews on the Shopify App Store
+            {t.reviewsBadge}
           </a>
         </p>
         <div className={`reviews-grid`}>
@@ -979,7 +965,7 @@ function Reviews() {
                 <div className={`flex h-9 items-center`}>
                   <img
                     src={assetUrl(e.logo)}
-                    alt={`${e.store} logo`}
+                    alt={`${e.store}`}
                     loading={`lazy`}
                     className={`review-logo ${e.logoClass}`}
                   />
@@ -994,7 +980,7 @@ function Reviews() {
               <figcaption className={`review-caption`}>
                 <p className={`text-sm font-extrabold text-ink`}>{e.store}</p>
                 <p className={`whitespace-nowrap text-xs text-muted`}>
-                  {e.country} · {e.date}
+                  {t.countries[e.country] ?? e.country} · {e.date}
                 </p>
               </figcaption>
             </figure>
@@ -1057,42 +1043,14 @@ var le = [
       id: `sidekick`,
       name: `Sidekick`,
     },
-  ],
-  ue = [
-    {
-      id: `merge`,
-      prompt: `Merge today's repeat buyers over $100 and refund extra shipping.`,
-      done: `Found 4 repeat buyers — ready to refund $52.80 in shipping.`,
-      action: `4 merges ready · $52.80 refund`,
-      detail: `4 merged orders · #1020–#1027 archived · Tags & notes synced`,
-      approvedAction: `4 merges approved · $52.80 refund queued`,
-      approvedDetail: `Live merge queued · #1020–#1027 · Tags & notes preserved`,
-    },
-    {
-      id: `find`,
-      prompt: `Which paid orders can I merge before 3pm?`,
-      done: `Found 3 buyers with matching addresses. Nothing has been changed yet.`,
-      action: `3 merges ready · $31.40 refund`,
-      detail: `3 merged orders · #1044, #1051, #1058 ready · Tags & notes synced`,
-      approvedAction: `3 merges approved · $31.40 refund queued`,
-      approvedDetail: `Live merge queued · #1044, #1051, #1058 · Tags & notes preserved`,
-    },
-    {
-      id: `hold`,
-      prompt: `Hold VIP orders for 2 hours, then merge matching addresses.`,
-      done: `Hold rule is ready. VIP tags stay on the merged order.`,
-      action: `Hold + merge rule ready`,
-      detail: `Shopify Flow hold · 2 hours · Release after merge`,
-      approvedAction: `Hold + merge rule approved`,
-      approvedDetail: `Live hold queued · 2 hours · Release after merge`,
-    },
   ];
 function AiSection() {
-  let [e, t] = React.useState(`claude`),
-    [n, r] = React.useState(`merge`),
+  const { t } = useI18n();
+  let [e, setModel] = React.useState(`claude`),
+    [n, setPrompt] = React.useState(`merge`),
     [i, a] = React.useState(!1),
-    o = le.find((t) => t.id === e) ?? le[0],
-    s = ue.find((e) => e.id === n) ?? ue[0];
+    o = le.find((item) => item.id === e) ?? le[0],
+    s = t.aiPrompts[n] ?? t.aiPrompts.merge;
   return (
     <section
       id={`ai`}
@@ -1106,12 +1064,11 @@ function AiSection() {
           <h2
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
           >
-            Ask your AI.{" "}
-            <span className={`text-ember`}>It handles the rest.</span>
+            {t.aiTitle}{" "}
+            <span className={`text-ember`}>{t.aiTitleAccent}</span>
           </h2>
           <p className={`mt-3 text-muted`}>
-            Works with Claude, ChatGPT & Shopify Sidekick. You approve every
-            change.
+            {t.aiLead}
           </p>
         </div>
         <div className={`mt-10 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]`}>
@@ -1123,29 +1080,29 @@ function AiSection() {
                   key={n.id}
                   type={`button`}
                   onClick={() => {
-                    (t(n.id), a(!1));
+                    (setModel(n.id), a(!1));
                   }}
                   className={`card-lift flex w-full items-center justify-between rounded-[24px] bg-white px-5 py-4 text-left hairline ${r ? `border-ember shadow-[0_12px_30px_rgba(226,106,59,0.12)]` : ``}`}
                 >
-                  <span className={`flex items-center gap-3`}>
+                  <span className={`flex min-w-0 items-center gap-3`}>
                     <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fff1ea]`}
+                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff1ea]`}
                     >
                       <BrandIcon id={n.id} />
                     </span>
-                    <span>
+                    <span className={`min-w-0`}>
                       <span className={`block text-lg font-extrabold`}>
                         {n.name}
                       </span>
                       <span className={`text-sm font-semibold text-save`}>
-                        ● Connected to Order Merging
+                        ● {t.connected}
                       </span>
                     </span>
                   </span>
                   <span
                     className={`whitespace-nowrap rounded-full bg-[#fff1ea] px-2.5 py-1 text-[11px] font-extrabold text-ember`}
                   >
-                    MCP Beta
+                    {t.mcpBeta}
                   </span>
                 </button>
               );
@@ -1160,24 +1117,24 @@ function AiSection() {
               <span
                 className={`rounded-full bg-[#fff1ea] px-3 py-1 text-xs font-bold text-ember`}
               >
-                Order Merging · MCP Beta
+                {t.mcpBadge}
               </span>
             </div>
             <div className={`mt-4 flex flex-wrap gap-2`}>
-              {ue.map((e) => (
+              {[`merge`, `find`, `hold`].map((id) => (
                 <button
-                  key={e.id}
+                  key={id}
                   type={`button`}
                   onClick={() => {
-                    (r(e.id), a(!1));
+                    (setPrompt(id), a(!1));
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold ${e.id === n ? `bg-obsidian text-white` : `bg-[#faf9f7] text-ink hairline`}`}
+                  className={`rounded-full px-3 py-1.5 text-xs font-bold ${id === n ? `bg-obsidian text-white` : `bg-[#faf9f7] text-ink hairline`}`}
                 >
-                  {e.id === `merge`
-                    ? `Refund shipping`
-                    : e.id === `find`
-                      ? `Find matches`
-                      : `VIP hold`}
+                  {id === `merge`
+                    ? t.refundShipping
+                    : id === `find`
+                      ? t.findMatches
+                      : t.vipHold}
                 </button>
               ))}
             </div>
@@ -1188,7 +1145,7 @@ function AiSection() {
             </div>
             <p className={`mt-4 flex items-start gap-2 text-sm font-semibold`}>
               <BrandIcon id={o.id} size={16} />
-              {i ? `Approved. The merge is queued with your rules.` : s.done}
+              {i ? t.approvedQueued : s.done}
             </p>
             <div
               className={`mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[#faf9f7] px-4 py-3 hairline`}
@@ -1202,69 +1159,32 @@ function AiSection() {
                 </p>
               </div>
               {i ? (
-                <span className={`ai-approved-pill`}>Approved</span>
+                <span className={`ai-approved-pill`}>{t.approved}</span>
               ) : (
                 <button
                   type={`button`}
                   className={`btn-primary ai-approve-btn`}
                   onClick={() => a(!0)}
                 >
-                  Approve
+                  {t.approve}
                 </button>
               )}
             </div>
             <div
               className={`mt-3 flex flex-wrap gap-3 text-xs font-bold text-save`}
             >
-              <span>✓ Zero duplicate revenue</span>
-              <span>✓ Unified tracking linked</span>
+              <span>✓ {t.zeroDup}</span>
+              <span>✓ {t.trackingLinked}</span>
             </div>
           </div>
         </div>
         <p className={`mt-5 text-center text-sm font-semibold text-muted`}>
-          Read-only by default. Approve changes in one click.
+          {t.readOnly}
         </p>
       </div>
     </section>
   );
 }
-var fe = [
-    `Free forever manual merges`,
-    `Refund extra shipping & free shipping threshold`,
-    `Transfer order notes, tags & discounts`,
-    `Zero duplicate revenue`,
-    `Merge history & Shopify Flow ready`,
-    `24/7 live chat support`,
-  ],
-  pe = [
-    `Everything in Free`,
-    `Unlimited automatic merges (custom rules & windows)`,
-    `AI suggestions one-click bulk merge`,
-    `AI & MCP integration (Claude, ChatGPT, Sidekick)`,
-    `Free setup & custom rule help`,
-  ],
-  me = [
-    {
-      feature: `Free plan`,
-      ours: `Unlimited manual merges + shipping refunds`,
-      others: `Often capped at 5–10 merges/mo`,
-    },
-    {
-      feature: `Auto-merge pricing`,
-      ours: `$9/mo flat · Unlimited`,
-      others: `Often tiered by volume, about $10–$90/mo`,
-    },
-    {
-      feature: `Per-merge overages`,
-      ours: `$0 forever`,
-      others: `Often $0.10–$0.50 per extra merge`,
-    },
-    {
-      feature: `AI & MCP (Claude, ChatGPT, Sidekick)`,
-      ours: `Included in Pro`,
-      others: `Available on some apps`,
-    },
-  ];
 function CheckIcon() {
   return (
     <span
@@ -1275,45 +1195,44 @@ function CheckIcon() {
   );
 }
 function Pricing() {
+  const { t } = useI18n();
   return (
     <section id={`pricing`} className={`px-4 py-16 sm:px-6`}>
       <div className={`mx-auto max-w-6xl`}>
         <div className={`mx-auto max-w-2xl text-center`}>
           <p className={`text-xs font-bold tracking-[0.18em] text-muted`}>
-            PRICING
+            {t.pricingEyebrow}
           </p>
           <h2
             className={`mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
           >
-            Simple, honest pricing
+            {t.pricingTitle}
           </h2>
           <p className={`mt-3 text-muted`}>
-            Start free with manual merges. Upgrade when you want Autopilot. One
-            flat plan, no volume tiers.
+            {t.pricingLead}
           </p>
         </div>
         <div
-          className={`mt-10 overflow-hidden rounded-[28px] bg-white hairline`}
+          className={`compare-table mt-10 overflow-hidden rounded-[28px] bg-white hairline`}
         >
           <div className={`border-b border-line px-4 py-5 sm:px-6`}>
             <h3 className={`text-xl font-extrabold tracking-tight sm:text-2xl`}>
-              Order Merging vs. Tiered Merge Apps
+              {t.vsTitle}
             </h3>
             <p className={`mt-1 text-sm text-muted`}>
-              Public Shopify listings for popular order-merge apps. Caps and
-              prices vary by app.
+              {t.vsLead}
             </p>
           </div>
           <div
             className={`grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.15fr)_minmax(0,1.15fr)] border-b border-line bg-[#faf9f7] text-[11px] font-extrabold uppercase tracking-[0.08em] text-muted sm:text-xs`}
           >
-            <div className={`px-3 py-3 sm:px-5`}>Feature</div>
+            <div className={`px-3 py-3 sm:px-5`}>{t.featureCol}</div>
             <div className={`bg-[#fff6f1] px-3 py-3 text-ember sm:px-5`}>
               Order Merging
             </div>
-            <div className={`px-3 py-3 sm:px-5`}>Other Merge Apps</div>
+            <div className={`px-3 py-3 sm:px-5`}>{t.otherApps}</div>
           </div>
-          {me.map((e) => (
+          {t.compare.map((e) => (
             <div
               key={e.feature}
               className={`grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.15fr)_minmax(0,1.15fr)] border-b border-line last:border-b-0`}
@@ -1339,16 +1258,16 @@ function Pricing() {
         </div>
         <div className={`mt-6 grid gap-5 lg:grid-cols-2`}>
           <article className={`card-lift rounded-[32px] bg-white p-7 hairline`}>
-            <p className={`text-sm font-bold text-muted`}>Manual merges</p>
-            <h3 className={`mt-2 text-3xl font-extrabold`}>Free</h3>
+            <p className={`text-sm font-bold text-muted`}>{t.manualMergesLabel}</p>
+            <h3 className={`mt-2 text-3xl font-extrabold`}>{t.free}</h3>
             <p className={`mt-1 text-4xl font-extrabold tracking-tight`}>
               $0{" "}
               <span className={`text-base font-semibold text-muted`}>
-                / month
+                {t.perMonth}
               </span>
             </p>
             <ul className={`mt-6 space-y-3`}>
-              {fe.map((e) => (
+              {t.freeFeatures.map((e) => (
                 <li key={e} className={`flex gap-3 text-sm font-semibold`}>
                   <span className={`text-ember`}>✓</span>
                   {e}
@@ -1361,7 +1280,7 @@ function Pricing() {
               target={`_blank`}
               rel={`noreferrer`}
             >
-              Start Free on Shopify
+              {t.startFree}
             </a>
           </article>
           <article
@@ -1370,26 +1289,25 @@ function Pricing() {
             <span
               className={`absolute right-5 top-5 rounded-full bg-[#fff1ea] px-3 py-1 text-xs font-extrabold text-ember`}
             >
-              Most popular
+              {t.mostPopular}
             </span>
             <p className={`text-sm font-bold text-ember`}>
-              $9/mo flat · No volume tiers
+              {t.proPriceLine}
             </p>
-            <h3 className={`mt-2 text-3xl font-extrabold`}>Pro</h3>
+            <h3 className={`mt-2 text-3xl font-extrabold`}>{t.pro}</h3>
             <p className={`mt-1 text-4xl font-extrabold tracking-tight`}>
               $9{" "}
               <span className={`text-base font-semibold text-muted`}>
-                / month
+                {t.perMonth}
               </span>
             </p>
             <p
               className={`mt-3 inline-flex items-center gap-2 text-sm font-semibold text-save`}
             >
-              <span className={`text-ember`}>✓</span>Pays for itself in 1–2
-              merges
+              <span className={`text-ember`}>✓</span>{t.pays12}
             </p>
             <ul className={`mt-6 space-y-3`}>
-              {pe.map((e) => (
+              {t.proFeatures.map((e) => (
                 <li key={e} className={`flex gap-3 text-sm font-semibold`}>
                   <span className={`text-ember`}>✓</span>
                   {e}
@@ -1402,27 +1320,24 @@ function Pricing() {
               target={`_blank`}
               rel={`noreferrer`}
             >
-              Start with Pro — $9/mo
+              {t.startPro}
             </a>
           </article>
         </div>
         <p
           className={`mx-auto mt-6 max-w-3xl text-center text-sm font-semibold text-muted sm:text-base`}
         >
-          Free forever manual merges · Cancel Pro in 1 click inside Shopify ·
-          Zero duplicate revenue.
+          {t.pricingFoot}
         </p>
       </div>
     </section>
   );
 }
-var _e = [`15 min`, `30 min`, `1 hour`],
-  ve = [`2 hours`, `4 hours`, `8 hours`],
-  ye = [`5 units`, `10 units`, `20 units`];
 function Rules() {
-  let [e, t] = React.useState(`15 min`),
-    [n, r] = React.useState(`4 hours`),
-    [i, a] = React.useState(`10 units`),
+  const { t } = useI18n();
+  let [waitIdx, setWaitIdx] = React.useState(0),
+    [stopIdx, setStopIdx] = React.useState(1),
+    [unitIdx, setUnitIdx] = React.useState(1),
     [o, s] = React.useState(2),
     [c, u] = React.useState(5),
     [d, f] = React.useState(!0),
@@ -1465,31 +1380,42 @@ function Rules() {
           <h2
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
           >
-            Fine-tune every <span className={`text-ember`}>merge rule.</span>
+            {t.rulesTitle} <span className={`text-ember`}>{t.rulesTitleAccent}</span>
           </h2>
           <p className={`mt-3 text-muted`}>
-            Protect your discounts, fulfillment timing, and VIP tags
-            automatically.
+            {t.rulesLead}
           </p>
         </div>
         <div
           className={`mt-8 max-w-full min-w-0 overflow-x-hidden rounded-[32px] bg-white p-5 hairline sm:p-6`}
         >
           <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
-            COLLECTION WINDOWS & LIMITS
+            {t.collectionWindows}
           </p>
           <div className={`rules-window mt-4`}>
             <div className={`rules-window-line`}>
-              <span>Wait</span>
-              <SelectChip options={_e} value={e} onChange={t} />
-              <span>before collecting</span>
+              <span>{t.wait}</span>
+              <SelectChip
+                options={t.windows}
+                value={t.windows[waitIdx]}
+                onChange={(label) => setWaitIdx(Math.max(0, t.windows.indexOf(label)))}
+              />
+              <span>{t.beforeCollecting}</span>
             </div>
             <span className={`rules-window-arrow text-muted`}>→</span>
             <div className={`rules-window-line`}>
-              <span>Stop after</span>
-              <SelectChip options={ve} value={n} onChange={r} />
-              <span>or</span>
-              <SelectChip options={ye} value={i} onChange={a} />
+              <span>{t.stopAfter}</span>
+              <SelectChip
+                options={t.stops}
+                value={t.stops[stopIdx]}
+                onChange={(label) => setStopIdx(Math.max(0, t.stops.indexOf(label)))}
+              />
+              <span>{t.or}</span>
+              <SelectChip
+                options={t.units}
+                value={t.units[unitIdx]}
+                onChange={(label) => setUnitIdx(Math.max(0, t.units.indexOf(label)))}
+              />
             </div>
           </div>
           <div className={`mt-4 grid gap-4 md:grid-cols-2`}>
@@ -1497,17 +1423,17 @@ function Rules() {
               className={`max-w-full min-w-0 rounded-[22px] bg-[#faf9f7] p-4 hairline`}
             >
               <div className={`rules-limit-row`}>
-                <p className={`font-bold`}>Orders allowed per merge</p>
+                <p className={`font-bold`}>{t.ordersPerMerge}</p>
                 <div className={`flex shrink-0 gap-2`}>
                   <Stepper
-                    label={`Min`}
+                    label={t.min}
                     value={o}
                     onChange={s}
                     min={2}
                     max={c}
                   />
                   <Stepper
-                    label={`Max`}
+                    label={t.max}
                     value={c}
                     onChange={u}
                     min={o}
@@ -1520,9 +1446,9 @@ function Rules() {
               className={`rules-delay-row max-w-full min-w-0 rounded-[22px] bg-[#faf9f7] p-4 hairline`}
             >
               <div className={`min-w-0`}>
-                <p className={`font-bold`}>Delay cancellation</p>
+                <p className={`font-bold`}>{t.delayCancel}</p>
                 <p className={`text-sm text-muted`}>
-                  Wait before cancelling so fulfillment & emails stay clean.
+                  {t.delayHelp}
                 </p>
               </div>
               <div className={`flex shrink-0 items-center gap-2`}>
@@ -1530,16 +1456,16 @@ function Rules() {
                   <span
                     className={`whitespace-nowrap rounded-full bg-[#fff1ea] px-2.5 py-1 text-xs font-bold text-ember`}
                   >
-                    30 min delay
+                    {t.delayBadge}
                   </span>
                 ) : (
                   <span
                     className={`whitespace-nowrap rounded-full bg-[#f3f1ed] px-2.5 py-1 text-xs font-bold text-muted`}
                   >
-                    Off
+                    {t.off}
                   </span>
                 )}
-                <Toggle checked={d} onChange={f} label={`Delay cancellation`} />
+                <Toggle checked={d} onChange={f} label={t.delayCancel} />
               </div>
             </div>
           </div>
@@ -1549,11 +1475,11 @@ function Rules() {
             className={`max-w-full min-w-0 overflow-x-hidden rounded-[32px] bg-white p-5 hairline sm:p-6`}
           >
             <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
-              SHIPPING & DISCOUNTS
+              {t.shippingDiscounts}
             </p>
             <div className={`rules-shipping-head mt-4`}>
               <p className={`text-lg font-extrabold`}>
-                Free shipping threshold
+                {t.freeShipThreshold}
               </p>
               <div className={`flex items-center gap-2`}>
                 {p ? (
@@ -1561,26 +1487,26 @@ function Rules() {
                     <span
                       className={`rounded-full bg-[#eaf7ee] px-2.5 py-1 text-xs font-bold text-save`}
                     >
-                      Free shipping unlocked ✓
+                      {t.unlocked}
                     </span>
                   ) : (
                     <span
                       className={`rounded-full bg-[#f3f1ed] px-2.5 py-1 text-xs font-bold text-muted`}
                     >
-                      Below threshold
+                      {t.belowThreshold}
                     </span>
                   )
                 ) : (
                   <span
                     className={`rounded-full bg-[#f3f1ed] px-2.5 py-1 text-xs font-bold text-muted`}
                   >
-                    Off
+                    {t.off}
                   </span>
                 )}
                 <Toggle
                   checked={p}
                   onChange={m}
-                  label={`Free shipping threshold`}
+                  label={t.freeShipThreshold}
                 />
               </div>
             </div>
@@ -1598,27 +1524,23 @@ function Rules() {
             <div
               className={`mt-2 flex justify-between text-xs font-semibold text-muted`}
             >
-              <span>Merged total ${h}</span>
-              <span>Threshold ${_}</span>
+              <span>{interpolate(t.mergedTotal, { n: h })}</span>
+              <span>{interpolate(t.thresholdAmt, { n: _ })}</span>
             </div>
             </div>
             <p className={`mt-3 text-sm text-muted`}>
-              Auto-refunds shipping when combined orders cross your threshold.
+              {t.autoRefund}
             </p>
             <div className={`mt-6 flex items-center justify-between`}>
-              <p className={`text-lg font-extrabold`}>Full discount support</p>
+              <p className={`text-lg font-extrabold`}>{t.fullDiscount}</p>
               <Toggle
                 checked={b}
                 onChange={ee}
-                label={`Full discount support`}
+                label={t.fullDiscount}
               />
             </div>
             <div className={`mt-3 flex flex-wrap gap-2`}>
-              {[
-                `Discount codes ✓`,
-                `Automatic discounts ✓`,
-                `Preserved on merge ✓`,
-              ].map((e) => (
+              {t.discountChips.map((e) => (
                 <span
                   key={e}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold ${b ? `bg-[#eaf7ee] text-save` : `bg-[#f3f1ed] text-muted`}`}
@@ -1632,26 +1554,24 @@ function Rules() {
             className={`max-w-full min-w-0 overflow-x-hidden rounded-[32px] bg-white p-5 hairline sm:p-6`}
           >
             <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
-              ORDER NOTES & TAGS
+              {t.notesTags}
             </p>
             <div className={`mt-4 flex items-center justify-between`}>
-              <p className={`text-lg font-extrabold`}>Transfer order notes</p>
+              <p className={`text-lg font-extrabold`}>{t.transferNotes}</p>
               <Toggle
                 checked={te}
                 onChange={ne}
-                label={`Transfer order notes`}
+                label={t.transferNotes}
               />
             </div>
             <div
               className={`mt-3 rounded-2xl bg-[#faf9f7] px-4 py-3 text-sm hairline`}
             >
-              {te
-                ? `"Please leave by side gate" — combined from #1020 & #1021`
-                : `Notes stay on the original orders only.`}
+              {te ? t.notesOn : t.notesOff}
             </div>
             <div className={`mt-6 flex items-center justify-between`}>
-              <p className={`text-lg font-extrabold`}>Tag support</p>
-              <Toggle checked={x} onChange={re} label={`Tag support`} />
+              <p className={`text-lg font-extrabold`}>{t.tagSupport}</p>
+              <Toggle checked={x} onChange={re} label={t.tagSupport} />
             </div>
             <div className={`mt-3 flex flex-wrap gap-2`}>
               {ae.map((e) => (
@@ -1664,7 +1584,7 @@ function Rules() {
               ))}
             </div>
             <p className={`mt-3 text-sm text-muted`}>
-              Copy original tags, apply new merge tags, or filter by tag.
+              {t.tagHelp}
             </p>
           </div>
         </div>
@@ -1687,6 +1607,7 @@ function SelectChip({ options: e, value: t, onChange: n }) {
   );
 }
 function Stepper({ label: e, value: t, onChange: n, min: r, max: i }) {
+  const { t: copy } = useI18n();
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full bg-[#fff1ea] px-2 py-1 text-xs font-extrabold text-ember`}
@@ -1696,7 +1617,7 @@ function Stepper({ label: e, value: t, onChange: n, min: r, max: i }) {
         type={`button`}
         className={`px-1`}
         onClick={() => n(Math.max(r, t - 1))}
-        aria-label={`Decrease ${e}`}
+        aria-label={`${copy.decrease} ${e}`}
       >
         −
       </button>
@@ -1705,53 +1626,16 @@ function Stepper({ label: e, value: t, onChange: n, min: r, max: i }) {
         type={`button`}
         className={`px-1`}
         onClick={() => n(Math.min(i, t + 1))}
-        aria-label={`Increase ${e}`}
+        aria-label={`${copy.increase} ${e}`}
       >
         +
       </button>
     </span>
   );
 }
-var Ce = [
-  {
-    q: `How does Order Merging avoid duplicate revenue in Shopify Analytics?`,
-    a: `When orders merge into the latest order, Shopify keeps one sale instead of counting the same items twice. Older source orders are canceled silently (and optionally archived), so fulfillment stays clean and reports stay accurate.`,
-  },
-  {
-    q: `Are discounts and inventory preserved when orders merge?`,
-    a: `Yes. Line items, discount codes, and automatic discounts stay with the merged order. Inventory is reconciled so stock is not deducted twice.`,
-  },
-  {
-    q: `What is the difference between Free and the $9/month Pro plan?`,
-    a: `Free includes unlimited manual order merges, refund extra shipping and the free shipping threshold, transfer of order notes, tags and discounts, zero duplicate revenue, merge history, Shopify Flow, and 24/7 live chat. Pro includes everything in Free, plus unlimited automatic merges with custom rules and windows, AI Suggestions with one-click bulk merge, AI and MCP for Claude, ChatGPT, and Sidekick, and free setup and custom rule help. Pro is $9/mo flat with no volume tiers.`,
-  },
-  {
-    q: `How does the Shopify Flow hold template work?`,
-    a: `Flow can hold matching orders for a window you choose, such as 2 hours. Order Merging combines eligible orders during that window, then Flow releases the merged order for fulfillment.`,
-  },
-  {
-    q: `How long does setup take?`,
-    a: `About a minute. Install the app, choose whether to match by customer or shipping address, and turn on manual merge or Autopilot. You can fine-tune windows, limits, and tags later.`,
-  },
-  {
-    q: `Does Order Merging refund extra shipping?`,
-    a: `Yes. Refund extra shipping is included on the Free plan. If a buyer paid shipping twice, the extra shipping can be refunded after the merge. You can also refund shipping automatically when the combined order crosses your free shipping threshold.`,
-  },
-  {
-    q: `Can I merge to the original order or create a new consolidated order?`,
-    a: `Yes. You can merge to the original order for accurate sales reporting, or create a new consolidated order. You can also limit merges to paid orders only, and run auto-merge on a schedule or merge manually on demand.`,
-  },
-  {
-    q: `Which languages does Order Merging support?`,
-    a: `Available in English, French, Dutch, German, Italian, Spanish, and Portuguese (Brazil).`,
-  },
-  {
-    q: `Where can I find setup guides?`,
-    a: `Open the Order Merging Help center at https://help.briocommerce.com/en/collections/18593684-order-merging for articles on manual merges, automatic merging, shipping refunds, and the dashboard.`,
-  },
-];
 function Faq() {
-  let [e, t] = React.useState(0);
+  const { t } = useI18n();
+  let [e, setOpen] = React.useState(0);
   return (
     <section id={`faq`} className={`site-grid px-4 py-16 sm:px-6`}>
       <div
@@ -1766,15 +1650,15 @@ function Faq() {
           <h2
             className={`mt-5 text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
           >
-            Real people.
-            <span className={`block text-ember`}>Fast replies.</span>
+            {t.realPeople}
+            <span className={`block text-ember`}>{t.fastReplies}</span>
           </h2>
           <p className={`mt-4 max-w-md text-muted`}>
-            Direct 24/7 live chat with the team who built it.
+            {t.liveChatLead}
           </p>
           <div className={`support-card mt-8 rounded-[28px] bg-white p-5 hairline`}>
             <div className={`support-setup-badge`}>
-              <span className={`text-ember`}>✉</span> Free setup & rule help
+              <span className={`text-ember`}>✉</span> {t.setupHelp}
             </div>
             <div
               className={`rounded-[22px] bg-[linear-gradient(135deg,#1a1a1d,#e26a3b)] p-5 text-white`}
@@ -1785,13 +1669,13 @@ function Faq() {
                   alt={``}
                   className={`h-8 w-8 rounded-lg object-cover`}
                 />
-                <p className={`font-bold`}>Order Merging support</p>
+                <p className={`font-bold`}>{t.supportName}</p>
               </div>
-              <p className={`mt-6 text-3xl font-extrabold`}>Hi there</p>
-              <p className={`text-white/80`}>Ask us anything.</p>
+              <p className={`mt-6 text-3xl font-extrabold`}>{t.hiThere}</p>
+              <p className={`text-white/80`}>{t.askAnything}</p>
             </div>
             <div className={`mt-4`}>
-              <p className={`font-extrabold`}>Start a conversation</p>
+              <p className={`font-extrabold`}>{t.startConversation}</p>
               <div className={`mt-3 flex -space-x-2.5`}>
                 {[1, 2, 3].map((e) => (
                   <img
@@ -1802,8 +1686,8 @@ function Faq() {
                   />
                 ))}
               </div>
-              <p className={`mt-4 text-sm text-muted`}>Our usual reply time</p>
-              <p className={`text-lg font-extrabold`}>Under 5 minutes</p>
+              <p className={`mt-4 text-sm text-muted`}>{t.replyTime}</p>
+              <p className={`text-lg font-extrabold`}>{t.under5}</p>
               <a
                 href={SUPPORT_MAILTO}
                 className={`mt-3 block text-center text-sm font-semibold text-ember`}
@@ -1821,36 +1705,35 @@ function Faq() {
                   }
                 }}
               >
-                Chat with us
+                {t.chatWithUs}
               </button>
             </div>
             <div className={`support-live-bubble`}>
-              <p className={`font-extrabold text-ink`}>Live chat</p>
-              <p className={`text-xs font-semibold text-save`}>● 24/7 online</p>
+              <p className={`font-extrabold text-ink`}>{t.liveChat}</p>
+              <p className={`text-xs font-semibold text-save`}>● {t.online247}</p>
               <div className={`support-weekdays`}>
-                {[`M`, `T`, `W`, `T`, `F`, `S`, `S`].map((e, t) => (
-                  <span key={`${e}-${t}`}>{e}</span>
+                {t.weekdays.map((day, idx) => (
+                  <span key={`${day}-${idx}`}>{day}</span>
                 ))}
               </div>
             </div>
           </div>
           <p className={`mt-4 text-sm text-muted`}>
-            Available in English, French, Dutch, German, Italian, Spanish, and
-            Portuguese (Brazil).{" "}
+            {t.languagesLine}{" "}
             <a
               href={HELP_CENTER_URL}
               target={`_blank`}
               rel={`noreferrer`}
               className={`font-semibold text-ember`}
             >
-              Help center
+              {t.helpCenter}
             </a>
           </p>
         </div>
         <div>
-          <h3 className={`text-2xl font-extrabold tracking-tight`}>FAQ</h3>
+          <h3 className={`text-2xl font-extrabold tracking-tight`}>{t.faq}</h3>
           <div className={`mt-5 space-y-3`}>
-            {Ce.map((n, r) => {
+            {t.faqs.map((n, r) => {
               let i = e === r;
               return (
                 <div key={n.q} className={`rounded-[22px] bg-white hairline`}>
@@ -1858,7 +1741,7 @@ function Faq() {
                     type={`button`}
                     className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left`}
                     aria-expanded={i}
-                    onClick={() => t(i ? -1 : r)}
+                    onClick={() => setOpen(i ? -1 : r)}
                   >
                     <span className={`font-bold`}>{n.q}</span>
                     <span className={`text-xl text-ember`}>
@@ -1880,7 +1763,7 @@ function Faq() {
             target={`_blank`}
             rel={`noreferrer`}
           >
-            View Order Merging on Shopify
+            {t.viewShopify}
           </a>
         </div>
       </div>
@@ -1889,6 +1772,7 @@ function Faq() {
 }
 
 export default function App() {
+  const { t } = useI18n();
   React.useEffect(() => {
     const hash = window.location.hash;
     if (hash) document.querySelector(hash)?.scrollIntoView();
@@ -1900,7 +1784,7 @@ export default function App() {
         href={`#features`}
         className={`sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2`}
       >
-        Skip to content
+        {t.skip}
       </a>
       <Header />
       <main>
