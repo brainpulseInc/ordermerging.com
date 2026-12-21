@@ -480,7 +480,7 @@ function Footer() {
               <span className={`font-bold text-ink`}>Brio Commerce Inc.</span>
             </p>
             <p className={`mt-1 text-xs`}>
-              © 2026 Order Merging · Brio Commerce Inc.
+              {t.copyright}
             </p>
           </div>
         </div>
