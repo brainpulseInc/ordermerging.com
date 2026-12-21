@@ -7,14 +7,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Order Merging is a Built for Shopify app that combines orders from the same buyer into one shipment. Free manual merges. One flat $9 plan for automated and AI merges."
+      content="Auto merge orders by same customer or shipping address into one shipment and cut shipping costs. Free forever manual merges. $9/mo flat for Autopilot and AI."
     />
     <meta property="og:title" content="Order Merging — Merge orders on Autopilot." />
     <meta
       property="og:description"
       content="Stop paying twice to ship to the same buyer. Built for Shopify."
     />
-    <meta property="og:image" content="/order-merging-icon.jpg" />
+    <meta property="og:image" content="https://ordermerging.com/og-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Order Merging — Merge orders on Autopilot." />
+    <meta
+      name="twitter:description"
+      content="Stop paying twice to ship to the same buyer. Built for Shopify."
+    />
+    <meta name="twitter:image" content="https://ordermerging.com/og-share.jpg" />
     <meta name="theme-color" content="#FAF9F7" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +32,44 @@
       rel="stylesheet"
     />
     <title>Order Merging — Merge orders on Autopilot.</title>
+    <script>
+      window.intercomSettings = { app_id: "ar9c7ps5" };
+    </script>
+    <script>
+      (function () {
+        var w = window;
+        var ic = w.Intercom;
+        if (typeof ic === "function") {
+          ic("reattach_activator");
+          ic("update", w.intercomSettings);
+        } else {
+          var d = document;
+          var i = function () {
+            i.c(arguments);
+          };
+          i.q = [];
+          i.c = function (args) {
+            i.q.push(args);
+          };
+          w.Intercom = i;
+          var l = function () {
+            var s = d.createElement("script");
+            s.type = "text/javascript";
+            s.async = true;
+            s.src = "https://widget.intercom.io/widget/ar9c7ps5";
+            var x = d.getElementsByTagName("script")[0];
+            x.parentNode.insertBefore(s, x);
+          };
+          if (document.readyState === "complete") {
+            l();
+          } else if (w.attachEvent) {
+            w.attachEvent("onload", l);
+          } else {
+            w.addEventListener("load", l, false);
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

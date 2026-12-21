@@ -44,7 +44,7 @@ export default function LegalLayout({
 
       <footer className="border-t border-line px-4 py-8 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© Order Merging, All rights reserved</p>
+          <p>© 2026 Order Merging · Brio Commerce Inc.</p>
           <div className="flex flex-wrap gap-4 font-semibold">
             <a href="/" className="hover:text-ink">
               Home
