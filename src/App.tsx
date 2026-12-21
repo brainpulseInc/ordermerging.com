@@ -482,9 +482,6 @@ function Footer() {
             <p className={`mt-1 text-xs`}>
               © 2026 Order Merging · Brio Commerce Inc.
             </p>
-            <p className={`mt-1 max-w-md text-xs`}>
-              {t.languagesLine}
-            </p>
           </div>
         </div>
         <div className={`flex flex-wrap gap-4 font-semibold`}>
