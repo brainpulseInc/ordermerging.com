@@ -1,6 +1,9 @@
 import React from "react";
 
 const SHOPIFY_APP_URL = "https://apps.shopify.com/order-merging";
+const SHOPIFY_REVIEWS_URL = "https://apps.shopify.com/order-merging#adp-reviews";
+const HELP_CENTER_URL =
+  "https://help.briocommerce.com/en/collections/18593684-order-merging";
 const SUPPORT_EMAIL = "support@ordermerging.com";
 const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}`;
 const PRIVACY_PATH = "/privacy";
@@ -39,12 +42,13 @@ function Features() {
           Why sellers choose <span className={`text-ember`}>Order Merging.</span>
         </h2>
         <p className={`mt-3 max-w-2xl text-muted`}>
-          Every merge feature. One flat price. Same buyer, same address, one
-          shipment.
+          Every merge feature. One flat price. Merge to the original order or
+          create a new consolidated order. Paid orders only, on a schedule or on
+          demand.
         </p>
-        <div className={`mt-8 grid gap-4 md:grid-cols-12`}>
+        <div className={`features-bento`}>
           <article
-            className={`card-lift relative overflow-hidden rounded-[28px] bg-obsidian p-6 text-white md:col-span-4 md:row-span-2`}
+            className={`card-lift features-hero relative overflow-hidden rounded-[28px] bg-obsidian p-6 text-white`}
           >
             <div
               className={`absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(circle_at_bottom_right,rgba(226,106,59,0.55),transparent_62%)]`}
@@ -60,17 +64,9 @@ function Features() {
               Every merge feature.
               <span className={`block text-ember`}>One flat price.</span>
             </h3>
-            <div className={`relative mt-16 flex items-center gap-2`}>
-              <img
-                src={assetUrl(`order-merging-icon.jpg`)}
-                alt={``}
-                className={`h-8 w-8 rounded-lg object-cover`}
-              />
-              <span className={`font-bold`}>Order Merging</span>
-            </div>
           </article>
           <article
-            className={`card-lift rounded-[28px] bg-white p-6 hairline md:col-span-8`}
+            className={`card-lift features-multi rounded-[28px] bg-white p-6 hairline`}
           >
             <div
               className={`flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between`}
@@ -101,7 +97,7 @@ function Features() {
             </div>
           </article>
           <article
-            className={`card-lift rounded-[28px] bg-white p-6 hairline md:col-span-4`}
+            className={`card-lift features-chat rounded-[28px] bg-white p-6 hairline`}
           >
             <span
               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff1ea] text-ember`}
@@ -116,7 +112,7 @@ function Features() {
             </p>
           </article>
           <article
-            className={`card-lift rounded-[28px] bg-white p-6 hairline md:col-span-4`}
+            className={`card-lift features-price rounded-[28px] bg-white p-6 hairline`}
           >
             <h3
               className={`text-3xl font-extrabold leading-tight tracking-[-0.04em]`}
@@ -130,34 +126,30 @@ function Features() {
               <span className={`text-ember`}>+</span> No volume tiers
             </p>
           </article>
-          <div className={`grid gap-4 md:col-span-4`}>
-            <article
-              className={`card-lift rounded-[28px] bg-white p-5 hairline`}
-            >
-              <p
-                className={`text-4xl font-extrabold tracking-tight text-ember`}
-              >
-                1 min
-              </p>
-              <p className={`font-bold text-ink`}>setup</p>
-            </article>
-            <article
-              className={`card-lift flex items-center justify-center rounded-[28px] bg-white p-5 hairline`}
-            >
-              <span
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#12324a] px-4 py-2 text-sm font-bold text-white`}
-              >
-                <img
-                  src={assetUrl(`built-for-shopify-diamond.svg`)}
-                  alt={``}
-                  className={`h-4 w-4`}
-                />
-                Built for Shopify
-              </span>
-            </article>
-          </div>
           <article
-            className={`card-lift rounded-[28px] bg-white p-6 hairline md:col-span-4`}
+            className={`card-lift features-setup rounded-[28px] bg-white p-5 hairline`}
+          >
+            <p className={`text-4xl font-extrabold tracking-tight text-ember`}>
+              1 min
+            </p>
+            <p className={`font-bold text-ink`}>setup</p>
+          </article>
+          <article
+            className={`card-lift features-shopify flex items-center justify-center rounded-[28px] bg-white p-5 hairline`}
+          >
+            <span
+              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#12324a] px-4 py-2 text-sm font-bold text-white`}
+            >
+              <img
+                src={assetUrl(`built-for-shopify-diamond.svg`)}
+                alt={``}
+                className={`h-4 w-4`}
+              />
+              Built for Shopify
+            </span>
+          </article>
+          <article
+            className={`card-lift features-flow rounded-[28px] bg-white p-6 hairline`}
           >
             <h3 className={`text-xl font-extrabold tracking-tight`}>
               Shopify Flow <span className={`text-ember`}>hold template</span>
@@ -186,7 +178,7 @@ function Features() {
             </div>
           </article>
           <article
-            className={`card-lift rounded-[28px] bg-white p-6 hairline md:col-span-4`}
+            className={`card-lift features-ai rounded-[28px] bg-white p-6 hairline`}
           >
             <h3 className={`text-xl font-extrabold tracking-tight`}>
               Ask your <span className={`text-ember`}>AI</span> about your
@@ -204,24 +196,19 @@ function Features() {
             </div>
           </article>
           <article
-            className={`card-lift rounded-[28px] bg-white p-6 hairline md:col-span-8`}
+            className={`card-lift features-analytics rounded-[28px] bg-white p-6 hairline`}
           >
             <div className={`flex items-start justify-between gap-3`}>
               <h3 className={`text-xl font-extrabold tracking-tight`}>
                 Analytics<span className={`block text-ember`}>built in</span>
               </h3>
               <p className={`text-right text-xs text-muted`}>
-                Shipping saved last 30 days
+                Shipping saved (last 30 days)
                 <span className={`mt-1 block text-sm font-extrabold text-save`}>
-                  $1,482
+                  Total: $1,482
                 </span>
               </p>
             </div>
-            <p
-              className={`mt-2 text-[11px] font-semibold uppercase tracking-wide text-muted`}
-            >
-              Example dashboard
-            </p>
             <div className={`mt-4 flex h-20 items-end gap-1.5`}>
               {CHART_HEIGHTS.map((e, t) => (
                 <span
@@ -243,23 +230,38 @@ function Features() {
             </div>
           </article>
           <article
-            className={`card-lift relative overflow-hidden rounded-[28px] bg-obsidian p-6 text-white md:col-span-4`}
+            className={`card-lift features-free relative overflow-hidden rounded-[28px] bg-obsidian p-6 text-white`}
           >
             <div
               className={`absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(226,106,59,0.5),transparent_60%)]`}
             />
-            <div className={`relative`}>
+            <div className={`relative flex items-center gap-4`}>
               <span
-                className={`inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10`}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10`}
               >
-                ▣
+                <svg
+                  width={`22`}
+                  height={`22`}
+                  viewBox={`0 0 24 24`}
+                  fill={`none`}
+                  aria-hidden={`true`}
+                >
+                  <path
+                    d={`M7 3.75h10A1.25 1.25 0 0 1 18.25 5v15.1L12 16.4 5.75 20.1V5A1.25 1.25 0 0 1 7 3.75Z`}
+                    stroke={`#E26A3B`}
+                    strokeWidth={`1.8`}
+                    strokeLinejoin={`round`}
+                  />
+                </svg>
               </span>
-              <p
-                className={`mt-6 text-5xl font-extrabold tracking-tight text-ember`}
-              >
-                Free forever
-              </p>
-              <p className={`text-xl font-bold`}>manual merges</p>
+              <div>
+                <p
+                  className={`text-4xl font-extrabold tracking-tight text-ember`}
+                >
+                  Free forever
+                </p>
+                <p className={`text-xl font-bold`}>manual merges</p>
+              </div>
             </div>
           </article>
         </div>
@@ -478,10 +480,19 @@ function Footer() {
             alt={``}
             className={`h-8 w-8 rounded-lg object-cover hairline`}
           />
-          <p>
-            Order Merging by{" "}
-            <span className={`font-bold text-ink`}>Brio Commerce Inc.</span>
-          </p>
+          <div>
+            <p>
+              Order Merging by{" "}
+              <span className={`font-bold text-ink`}>Brio Commerce Inc.</span>
+            </p>
+            <p className={`mt-1 text-xs`}>
+              © 2026 Order Merging · Brio Commerce Inc.
+            </p>
+            <p className={`mt-1 max-w-md text-xs`}>
+              Available in English, French, Dutch, German, Italian, Spanish, and
+              Portuguese (Brazil).
+            </p>
+          </div>
         </div>
         <div className={`flex flex-wrap gap-4 font-semibold`}>
           <a
@@ -491,6 +502,14 @@ function Footer() {
             className={`hover:text-ink`}
           >
             Shopify App Store
+          </a>
+          <a
+            href={HELP_CENTER_URL}
+            target={`_blank`}
+            rel={`noreferrer`}
+            className={`hover:text-ink`}
+          >
+            Help center
           </a>
           <a href={PRIVACY_PATH} className={`hover:text-ink`}>
             Privacy
@@ -940,6 +959,16 @@ function Reviews() {
         >
           Trusted by Shopify merchants around the world
         </h2>
+        <p className={`mt-3 text-center text-sm font-semibold text-muted`}>
+          <a
+            href={SHOPIFY_REVIEWS_URL}
+            target={`_blank`}
+            rel={`noreferrer`}
+            className={`text-ember hover:text-ink`}
+          >
+            4.5 ★ · 12 reviews on the Shopify App Store
+          </a>
+        </p>
         <div className={`reviews-grid`}>
           {REVIEWS.map((e) => (
             <figure
@@ -975,21 +1004,58 @@ function Reviews() {
     </section>
   );
 }
+function BrandIcon({ id, size = 22 }) {
+  if (id === `claude`) {
+    return (
+      <svg width={size} height={size} viewBox={`0 0 24 24`} aria-hidden={`true`}>
+        <path
+          fill={`#D97757`}
+          d={`M12 2.2 13.4 8l5.3-2.7-2.7 5.3L21.8 12l-5.8 1.4 2.7 5.3-5.3-2.7L12 21.8l-1.4-5.8-5.3 2.7 2.7-5.3L2.2 12l5.8-1.4-2.7-5.3 5.3 2.7L12 2.2Z`}
+        />
+      </svg>
+    );
+  }
+  if (id === `chatgpt`) {
+    return (
+      <svg width={size} height={size} viewBox={`0 0 24 24`} aria-hidden={`true`}>
+        <path
+          fill={`none`}
+          stroke={`#10A37F`}
+          strokeWidth={`1.7`}
+          strokeLinejoin={`round`}
+          d={`M12 3.4c1.5 0 2.8.8 3.5 2 .4-.1.8-.2 1.2-.2 2 0 3.6 1.6 3.6 3.6 0 .4-.1.8-.2 1.2 1 .7 1.6 1.8 1.6 3.1 0 2-1.6 3.6-3.6 3.6-.4 0-.8-.1-1.2-.2-.7 1.2-2 2-3.5 2s-2.8-.8-3.5-2c-.4.1-.8.2-1.2.2-2 0-3.6-1.6-3.6-3.6 0-1.3.6-2.4 1.6-3.1-.1-.4-.2-.8-.2-1.2 0-2 1.6-3.6 3.6-3.6.4 0 .8.1 1.2.2.7-1.2 2-2 3.5-2Z`}
+        />
+        <path
+          fill={`none`}
+          stroke={`#10A37F`}
+          strokeWidth={`1.7`}
+          d={`M12 7.2v9.6M8.1 9.4l7.8 4.5M8.1 14.6l7.8-4.5`}
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg width={size} height={size} viewBox={`0 0 24 24`} aria-hidden={`true`}>
+      <path
+        fill={`#5C6AC4`}
+        d={`M12 2.4 13.7 8l5.6-1.7L15.8 12l3.5 5.7-5.6-1.7L12 21.6l-1.7-5.6-5.6 1.7L8.2 12 4.7 6.3l5.6 1.7L12 2.4Z`}
+      />
+      <circle cx={`12`} cy={`12`} r={`2.1`} fill={`#fff`} />
+    </svg>
+  );
+}
 var le = [
     {
       id: `claude`,
       name: `Claude`,
-      mark: `✳`,
     },
     {
       id: `chatgpt`,
       name: `ChatGPT`,
-      mark: `◎`,
     },
     {
       id: `sidekick`,
       name: `Sidekick`,
-      mark: `+`,
     },
   ],
   ue = [
@@ -1063,9 +1129,9 @@ function AiSection() {
                 >
                   <span className={`flex items-center gap-3`}>
                     <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fff1ea] text-xl text-ember`}
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fff1ea]`}
                     >
-                      {n.mark}
+                      <BrandIcon id={n.id} />
                     </span>
                     <span>
                       <span className={`block text-lg font-extrabold`}>
@@ -1088,7 +1154,7 @@ function AiSection() {
           <div className={`rounded-[28px] bg-white p-5 hairline sm:p-6`}>
             <div className={`flex items-center justify-between gap-3`}>
               <p className={`flex items-center gap-2 text-lg font-extrabold`}>
-                <span className={`text-ember`}>{o.mark}</span>
+                <BrandIcon id={o.id} size={20} />
                 {o.name}
               </p>
               <span
@@ -1121,7 +1187,7 @@ function AiSection() {
               {s.prompt}
             </div>
             <p className={`mt-4 flex items-start gap-2 text-sm font-semibold`}>
-              <span className={`text-ember`}>{o.mark}</span>
+              <BrandIcon id={o.id} size={16} />
               {i ? `Approved. The merge is queued with your rules.` : s.done}
             </p>
             <div
@@ -1412,17 +1478,19 @@ function Rules() {
           <p className={`text-[11px] font-bold tracking-[0.16em] text-muted`}>
             COLLECTION WINDOWS & LIMITS
           </p>
-          <div
-            className={`mt-4 flex flex-wrap items-center gap-2 rounded-[22px] bg-[#faf9f7] p-4 text-sm font-semibold hairline`}
-          >
-            <span>Wait</span>
-            <SelectChip options={_e} value={e} onChange={t} />
-            <span>before collecting</span>
-            <span className={`text-muted`}>→</span>
-            <span>Stop after</span>
-            <SelectChip options={ve} value={n} onChange={r} />
-            <span>or</span>
-            <SelectChip options={ye} value={i} onChange={a} />
+          <div className={`rules-window mt-4`}>
+            <div className={`rules-window-line`}>
+              <span>Wait</span>
+              <SelectChip options={_e} value={e} onChange={t} />
+              <span>before collecting</span>
+            </div>
+            <span className={`rules-window-arrow text-muted`}>→</span>
+            <div className={`rules-window-line`}>
+              <span>Stop after</span>
+              <SelectChip options={ve} value={n} onChange={r} />
+              <span>or</span>
+              <SelectChip options={ye} value={i} onChange={a} />
+            </div>
           </div>
           <div className={`mt-4 grid gap-4 md:grid-cols-2`}>
             <div
@@ -1519,11 +1587,9 @@ function Rules() {
             <div
               className={`mt-4 ${p ? `` : `rules-shipping-off`}`}
             >
-            <div
-              className={`h-3 overflow-hidden rounded-full bg-[#ece7df]`}
-            >
+            <div className={`threshold-bar`}>
               <div
-                className={`h-full rounded-full ${S ? `bg-save` : `bg-ember`}`}
+                className={`threshold-bar-fill`}
                 style={{
                   width: `${p ? ie : 0}%`,
                 }}
@@ -1534,32 +1600,6 @@ function Rules() {
             >
               <span>Merged total ${h}</span>
               <span>Threshold ${_}</span>
-            </div>
-            <div className={`mt-4 grid gap-4 sm:grid-cols-2`}>
-              <label className={`block text-sm font-bold`}>
-                Merged total
-                <input
-                  className={`range mt-2`}
-                  type={`range`}
-                  min={20}
-                  max={180}
-                  value={h}
-                  disabled={!p}
-                  onChange={(e) => g(Number(e.target.value))}
-                />
-              </label>
-              <label className={`block text-sm font-bold`}>
-                Threshold
-                <input
-                  className={`range mt-2`}
-                  type={`range`}
-                  min={50}
-                  max={150}
-                  value={_}
-                  disabled={!p}
-                  onChange={(e) => y(Number(e.target.value))}
-                />
-              </label>
             </div>
             </div>
             <p className={`mt-3 text-sm text-muted`}>
@@ -1634,18 +1674,16 @@ function Rules() {
 }
 function SelectChip({ options: e, value: t, onChange: n }) {
   return (
-    <span className={`inline-flex flex-wrap gap-1`}>
-      {e.map((e) => (
-        <button
-          key={e}
-          type={`button`}
-          onClick={() => n(e)}
-          className={`rounded-lg px-2.5 py-1 text-sm font-extrabold ${e === t ? `bg-white text-ink shadow-sm hairline` : `text-muted hover:text-ink`}`}
-        >
-          {e}
-        </button>
-      ))}
-    </span>
+    <button
+      type={`button`}
+      className={`rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-ink shadow-sm hairline`}
+      onClick={() => {
+        let r = e.indexOf(t);
+        n(e[(r + 1) % e.length]);
+      }}
+    >
+      {t}
+    </button>
   );
 }
 function Stepper({ label: e, value: t, onChange: n, min: r, max: i }) {
@@ -1699,6 +1737,18 @@ var Ce = [
     q: `Does Order Merging refund extra shipping?`,
     a: `Yes. Refund extra shipping is included on the Free plan. If a buyer paid shipping twice, the extra shipping can be refunded after the merge. You can also refund shipping automatically when the combined order crosses your free shipping threshold.`,
   },
+  {
+    q: `Can I merge to the original order or create a new consolidated order?`,
+    a: `Yes. You can merge to the original order for accurate sales reporting, or create a new consolidated order. You can also limit merges to paid orders only, and run auto-merge on a schedule or merge manually on demand.`,
+  },
+  {
+    q: `Which languages does Order Merging support?`,
+    a: `Available in English, French, Dutch, German, Italian, Spanish, and Portuguese (Brazil).`,
+  },
+  {
+    q: `Where can I find setup guides?`,
+    a: `Open the Order Merging Help center at https://help.briocommerce.com/en/collections/18593684-order-merging for articles on manual merges, automatic merging, shipping refunds, and the dashboard.`,
+  },
 ];
 function Faq() {
   let [e, t] = React.useState(0);
@@ -1722,7 +1772,10 @@ function Faq() {
           <p className={`mt-4 max-w-md text-muted`}>
             Direct 24/7 live chat with the team who built it.
           </p>
-          <div className={`mt-8 rounded-[28px] bg-white p-5 hairline`}>
+          <div className={`support-card mt-8 rounded-[28px] bg-white p-5 hairline`}>
+            <div className={`support-setup-badge`}>
+              <span className={`text-ember`}>✉</span> Free setup & rule help
+            </div>
             <div
               className={`rounded-[22px] bg-[linear-gradient(135deg,#1a1a1d,#e26a3b)] p-5 text-white`}
             >
@@ -1751,6 +1804,12 @@ function Faq() {
               </div>
               <p className={`mt-4 text-sm text-muted`}>Our usual reply time</p>
               <p className={`text-lg font-extrabold`}>Under 5 minutes</p>
+              <a
+                href={SUPPORT_MAILTO}
+                className={`mt-3 block text-center text-sm font-semibold text-ember`}
+              >
+                {SUPPORT_EMAIL}
+              </a>
               <button
                 type={`button`}
                 className={`btn-dark mt-4 inline-flex w-full`}
@@ -1764,22 +1823,29 @@ function Faq() {
               >
                 Chat with us
               </button>
-              <p className={`mt-3 text-center text-sm font-semibold text-save`}>
-                Live chat · 24/7 online
-              </p>
-              <a
-                href={SUPPORT_MAILTO}
-                className={`mt-2 block text-center text-sm font-semibold text-ember`}
-              >
-                {SUPPORT_EMAIL}
-              </a>
+            </div>
+            <div className={`support-live-bubble`}>
+              <p className={`font-extrabold text-ink`}>Live chat</p>
+              <p className={`text-xs font-semibold text-save`}>● 24/7 online</p>
+              <div className={`support-weekdays`}>
+                {[`M`, `T`, `W`, `T`, `F`, `S`, `S`].map((e, t) => (
+                  <span key={`${e}-${t}`}>{e}</span>
+                ))}
+              </div>
             </div>
           </div>
-          <div
-            className={`mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold hairline`}
-          >
-            <span className={`text-ember`}>●</span> Free setup & rule help
-          </div>
+          <p className={`mt-4 text-sm text-muted`}>
+            Available in English, French, Dutch, German, Italian, Spanish, and
+            Portuguese (Brazil).{" "}
+            <a
+              href={HELP_CENTER_URL}
+              target={`_blank`}
+              rel={`noreferrer`}
+              className={`font-semibold text-ember`}
+            >
+              Help center
+            </a>
+          </p>
         </div>
         <div>
           <h3 className={`text-2xl font-extrabold tracking-tight`}>FAQ</h3>

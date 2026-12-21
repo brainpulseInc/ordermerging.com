@@ -36,8 +36,8 @@ export default function Privacy() {
             When you email us, we collect the information you choose to send.
           </h3>
           <p>
-            If you contact us by email at support@briocommerce.com or
-            support@ordermerging.com, or through the live chat on the Website,
+            If you contact us by email at support@ordermerging.com, or through
+            the live chat on the Website,
             we collect your email address and any details you include, such as
             your name or store URL. The Website does not have a contact form,
             blog, mailing-list signup, or affiliate program.
@@ -332,7 +332,7 @@ export default function Privacy() {
           </ul>
           <p>
             If you wish to exercise any of these rights, contact us at
-            support@briocommerce.com. We reserve the right to ask for reasonable
+            support@ordermerging.com. We reserve the right to ask for reasonable
             evidence to verify your identity before we provide you with
             information. Where we are not able to provide you with information
             that you have asked for, we will explain the reason for this.
@@ -398,10 +398,9 @@ export default function Privacy() {
           Contact us
         </h2>
         <p>
-          You may contact us at support@briocommerce.com. If you have any
+          You may contact us at support@ordermerging.com. If you have any
           questions or requests concerning your personal data or about our privacy
-          practices and policies, you may contact us at support@briocommerce.com
-          or support@ordermerging.com.
+          practices and policies, you may contact us at support@ordermerging.com.
         </p>
         <p className="font-bold text-ink">Brio Commerce, Inc.</p>
         <p>
@@ -411,7 +410,7 @@ export default function Privacy() {
           <br />
           Canada
         </p>
-        <p>Email: support@briocommerce.com</p>
+        <p>Email: support@ordermerging.com</p>
       </section>
     </LegalLayout>
   );

@@ -74,6 +74,118 @@ html, body { overflow-x: hidden; }
   font-size: 0.875rem;
   white-space: nowrap;
 }
+.features-bento {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.features-setup-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+@media (width >= 64rem) {
+  .features-bento {
+    grid-template-columns: 1.15fr 0.95fr 1.25fr 0.7fr 0.95fr;
+    grid-template-areas:
+      "hero multi multi multi multi"
+      "hero chat price setup shopify"
+      "flow chat price analytics analytics"
+      "flow ai ai free free";
+  }
+  .features-hero { grid-area: hero; }
+  .features-multi { grid-area: multi; }
+  .features-chat { grid-area: chat; }
+  .features-price { grid-area: price; display: flex; flex-direction: column; justify-content: center; }
+  .features-setup { grid-area: setup; }
+  .features-shopify { grid-area: shopify; }
+  .features-flow { grid-area: flow; }
+  .features-ai { grid-area: ai; }
+  .features-analytics { grid-area: analytics; }
+  .features-free { grid-area: free; display: flex; align-items: center; }
+}
+.rules-window {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  border-radius: 22px;
+  background: #faf9f7;
+  padding: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid #e6e1d8;
+}
+.rules-window-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.threshold-bar {
+  position: relative;
+  margin-top: 1rem;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ece7df;
+}
+.threshold-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F97316 0%, #16A34A 100%);
+}
+.support-card { position: relative; padding-top: 1.75rem; padding-bottom: 6.75rem; }
+.support-setup-badge {
+  position: absolute;
+  top: -0.85rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #e6e1d8;
+  box-shadow: 0 8px 20px #17171712;
+}
+.support-live-bubble {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  min-width: 9.5rem;
+  border-radius: 18px;
+  background: #fff;
+  padding: 0.7rem 0.85rem 0.6rem;
+  border: 1px solid #e6e1d8;
+  box-shadow: 0 12px 28px #17171714;
+}
+.support-weekdays {
+  display: flex;
+  gap: 0.28rem;
+  margin-top: 0.45rem;
+}
+.support-weekdays span {
+  display: inline-flex;
+  height: 1.15rem;
+  width: 1.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e26a3b;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+@media (width < 40rem) {
+  .rules-window { flex-direction: column; align-items: flex-start; }
+  .rules-window-arrow { display: none; }
+  .support-card { padding-bottom: 7.25rem; }
+  .support-live-bubble { right: 0.6rem; bottom: 0.6rem; }
+}
 .ai-approved-pill {
   display: inline-flex;
   align-items: center;

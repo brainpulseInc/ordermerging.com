@@ -122,7 +122,7 @@ export default function Terms() {
           Paid Order Merging plans are billed through Shopify. You can cancel a
           subscription from your Shopify admin. Cancellation takes effect at the
           end of your current paid term. For service concerns, email
-          questions@briocommerce.com.
+          support@ordermerging.com.
         </p>
       </section>
 
@@ -436,7 +436,7 @@ export default function Terms() {
           <br />
           Canada
         </p>
-        <p>Email: questions@briocommerce.com</p>
+        <p>Email: support@ordermerging.com</p>
       </section>
     </LegalLayout>
   );
