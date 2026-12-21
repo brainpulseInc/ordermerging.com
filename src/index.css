@@ -43,7 +43,20 @@ body, h1, h2, h3, p, li, a, button, span, label {
 .compare-table .uppercase { letter-spacing: 0.04em; }
 header .max-w-6xl { min-width: 0; }
 header a, header nav, header button { min-width: 0; }
-#calculator, #calculator .max-w-6xl, #ai, #ai .max-w-6xl { min-width: 0; max-width: 100%; }
+/* Keep the section from growing past the viewport, but do not replace the
+   shared 72rem container. max-width: 100% on .max-w-6xl was winning over the
+   utility and stretching the calculator (and AI) card edge to edge. */
+#calculator,
+#ai {
+  min-width: 0;
+  max-width: 100%;
+}
+#calculator .max-w-6xl,
+#ai .max-w-6xl {
+  min-width: 0;
+  width: 100%;
+  max-width: min(100%, var(--container-6xl));
+}
 @media (max-width: 379px) {
   header .mx-auto { gap: 0.5rem; padding-inline: 0.75rem; }
 }
