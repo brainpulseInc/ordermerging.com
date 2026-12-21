@@ -1,69 +1,25 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
 
 export default defineConfig({
-  base: '/ordermerging.com/', // 👈 IMPORTANT: use your repo name here
+  base: "/",
   plugins: [react()],
   resolve: {
-    extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
     alias: {
-      'vaul@1.1.2': 'vaul',
-      'sonner@2.0.3': 'sonner',
-      'recharts@2.15.2': 'recharts',
-      'react-resizable-panels@2.1.7': 'react-resizable-panels',
-      'react-hook-form@7.55.0': 'react-hook-form',
-      'react-day-picker@8.10.1': 'react-day-picker',
-      'next-themes@0.4.6': 'next-themes',
-      'lucide-react@0.487.0': 'lucide-react',
-      'input-otp@1.4.2': 'input-otp',
-      'figma:asset/eb41b858633defb58b350b7ed31ef04b2bf019f6.png': path.resolve(__dirname, './src/assets/eb41b858633defb58b350b7ed31ef04b2bf019f6.png'),
-      'figma:asset/e9e3c466882f2c16619a185e1aea99a93db491c0.png': path.resolve(__dirname, './src/assets/e9e3c466882f2c16619a185e1aea99a93db491c0.png'),
-      'figma:asset/9b5f7fa1327703732ce10486fa292edc7291aa60.png': path.resolve(__dirname, './src/assets/9b5f7fa1327703732ce10486fa292edc7291aa60.png'),
-      'figma:asset/73f1af10cf4c9fee37a627d59e845f19fb382e23.png': path.resolve(__dirname, './src/assets/73f1af10cf4c9fee37a627d59e845f19fb382e23.png'),
-      'figma:asset/5dedffd4071a4ea3807789f0af5570081fe4f28a.png': path.resolve(__dirname, './src/assets/5dedffd4071a4ea3807789f0af5570081fe4f28a.png'),
-      'figma:asset/4fe5d333d2d9fbbf29f7c95d9ee90d9e89ba0133.png': path.resolve(__dirname, './src/assets/4fe5d333d2d9fbbf29f7c95d9ee90d9e89ba0133.png'),
-      'figma:asset/3bd11fb2d71ea6c7f29e2958dc20d589ef1bbb25.png': path.resolve(__dirname, './src/assets/3bd11fb2d71ea6c7f29e2958dc20d589ef1bbb25.png'),
-      'figma:asset/1dfc955e98145cb0ab8be4a28d46e887565120bd.png': path.resolve(__dirname, './src/assets/1dfc955e98145cb0ab8be4a28d46e887565120bd.png'),
-      'figma:asset/199f579c9f7ccfae3a9e0a4603b040e2a3bae9b8.png': path.resolve(__dirname, './src/assets/199f579c9f7ccfae3a9e0a4603b040e2a3bae9b8.png'),
-      'figma:asset/15106adcb4efe1c32eadcae3b3e8b7588bac328d.png': path.resolve(__dirname, './src/assets/15106adcb4efe1c32eadcae3b3e8b7588bac328d.png'),
-      'figma:asset/03eb9e8d0886b4cd9597e52a6e2394ce31b9f19f.png': path.resolve(__dirname, './src/assets/03eb9e8d0886b4cd9597e52a6e2394ce31b9f19f.png'),
-      'figma:asset/03c33423312bda685289c203bdb4d8cd265f1739.png': path.resolve(__dirname, './src/assets/03c33423312bda685289c203bdb4d8cd265f1739.png'),
-      'embla-carousel-react@8.6.0': 'embla-carousel-react',
-      'cmdk@1.1.1': 'cmdk',
-      'class-variance-authority@0.7.1': 'class-variance-authority',
-      '@radix-ui/react-tooltip@1.1.8': '@radix-ui/react-tooltip',
-      '@radix-ui/react-toggle@1.1.2': '@radix-ui/react-toggle',
-      '@radix-ui/react-toggle-group@1.1.2': '@radix-ui/react-toggle-group',
-      '@radix-ui/react-tabs@1.1.3': '@radix-ui/react-tabs',
-      '@radix-ui/react-switch@1.1.3': '@radix-ui/react-switch',
-      '@radix-ui/react-slot@1.1.2': '@radix-ui/react-slot',
-      '@radix-ui/react-slider@1.2.3': '@radix-ui/react-slider',
-      '@radix-ui/react-separator@1.1.2': '@radix-ui/react-separator',
-      '@radix-ui/react-select@2.1.6': '@radix-ui/react-select',
-      '@radix-ui/react-scroll-area@1.2.3': '@radix-ui/react-scroll-area',
-      '@radix-ui/react-radio-group@1.2.3': '@radix-ui/react-radio-group',
-      '@radix-ui/react-progress@1.1.2': '@radix-ui/react-progress',
-      '@radix-ui/react-popover@1.1.6': '@radix-ui/react-popover',
-      '@radix-ui/react-navigation-menu@1.2.5': '@radix-ui/react-navigation-menu',
-      '@radix-ui/react-menubar@1.1.6': '@radix-ui/react-menubar',
-      '@radix-ui/react-label@2.1.2': '@radix-ui/react-label',
-      '@radix-ui/react-hover-card@1.1.6': '@radix-ui/react-hover-card',
-      '@radix-ui/react-dropdown-menu@2.1.6': '@radix-ui/react-dropdown-menu',
-      '@radix-ui/react-dialog@1.1.6': '@radix-ui/react-dialog',
-      '@radix-ui/react-context-menu@2.2.6': '@radix-ui/react-context-menu',
-      '@radix-ui/react-collapsible@1.1.3': '@radix-ui/react-collapsible',
-      '@radix-ui/react-checkbox@1.1.4': '@radix-ui/react-checkbox',
-      '@radix-ui/react-avatar@1.1.3': '@radix-ui/react-avatar',
-      '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
-      '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
-      '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
-      '@': path.resolve(__dirname, './src'),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
   build: {
-    target: 'esnext',
-    outDir: 'dist', // ✅ this is correct
+    target: "esnext",
+    outDir: "dist",
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        privacy: path.resolve(__dirname, "privacy/index.html"),
+        terms: path.resolve(__dirname, "terms/index.html"),
+      },
+    },
   },
   server: {
     port: 3000,

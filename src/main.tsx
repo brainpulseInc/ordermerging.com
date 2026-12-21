@@ -1,7 +1,21 @@
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import Privacy from "./pages/Privacy.tsx";
+import Terms from "./pages/Terms.tsx";
+import "./index.css";
 
-  import { createRoot } from "react-dom/client";
-  import App from "./App.tsx";
-  import "./index.css";
+function normalizePath(pathname: string) {
+  return pathname.replace(/\/index\.html$/, "").replace(/\/$/, "") || "/";
+}
 
-  createRoot(document.getElementById("root")!).render(<App />);
-  
+const path = normalizePath(window.location.pathname);
+const page =
+  path === "/privacy" || path.endsWith("/privacy") ? (
+    <Privacy />
+  ) : path === "/terms" || path.endsWith("/terms") ? (
+    <Terms />
+  ) : (
+    <App />
+  );
+
+createRoot(document.getElementById("root")!).render(page);
