@@ -36,11 +36,11 @@ function Features() {
         <h2
           className={`mt-3 max-w-2xl text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-4xl`}
         >
-          Less shipping cost. Zero manual work.
+          Why sellers choose <span className={`text-ember`}>Order Merging.</span>
         </h2>
         <p className={`mt-3 max-w-2xl text-muted`}>
-          Same buyer, same address, one shipment. Order Merging keeps the rest
-          of the order intact.
+          Every merge feature. One flat price. Same buyer, same address, one
+          shipment.
         </p>
         <div className={`mt-8 grid gap-4 md:grid-cols-12`}>
           <article
@@ -52,13 +52,13 @@ function Features() {
             <p
               className={`relative text-[11px] font-bold tracking-[0.16em] text-white/55`}
             >
-              BUILT FOR REAL MARGINS
+              ALL-IN-ONE AUTOMATION
             </p>
             <h3
               className={`relative mt-8 text-3xl font-extrabold leading-tight tracking-[-0.04em]`}
             >
-              $9/mo flat.
-              <span className={`block text-ember`}>Unlimited merges.</span>
+              Every merge feature.
+              <span className={`block text-ember`}>One flat price.</span>
             </h3>
             <div className={`relative mt-16 flex items-center gap-2`}>
               <img
@@ -112,7 +112,7 @@ function Features() {
               Real people<span className={`block text-ember`}>on chat</span>
             </h3>
             <p className={`mt-2 text-sm text-muted`}>
-              Fast support from the team.
+              24/7 support from the team.
             </p>
           </article>
           <article
@@ -121,7 +121,7 @@ function Features() {
             <h3
               className={`text-3xl font-extrabold leading-tight tracking-[-0.04em]`}
             >
-              One flat plan
+              $9/mo flat
               <span className={`block text-ember`}>for all order volumes.</span>
             </h3>
             <p
@@ -163,7 +163,7 @@ function Features() {
               Shopify Flow <span className={`text-ember`}>hold template</span>
             </h3>
             <p className={`mt-1 text-sm text-muted`}>
-              Hold orders before fulfillment
+              Hold orders before fulfillment. Ready-to-use templates included.
             </p>
             <div className={`mt-5 flex flex-wrap items-center gap-2`}>
               <span
@@ -257,7 +257,7 @@ function Features() {
               <p
                 className={`mt-6 text-5xl font-extrabold tracking-tight text-ember`}
               >
-                Free
+                Free forever
               </p>
               <p className={`text-xl font-bold`}>manual merges</p>
             </div>
@@ -749,7 +749,8 @@ function HeroPreview() {
               <span className={`font-extrabold text-save`}>$22.00</span>
             </div>
             <div className={`health-pill mt-3`}>
-              <p>✓ Revenue · Stock · Label checked</p>
+              <p>Safeguards</p>
+              <p>Zero duplicate revenue · Stock synced ✓</p>
             </div>
             <div
               className={`mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[#faf9f7] px-3 py-2.5`}
@@ -780,10 +781,10 @@ function HeroPreview() {
 }
 var se = [
   `Never pay for the basics — free manual merges forever`,
-  `One flat plan for automated & AI merges (never priced by volume)`,
-  `1-click, Autopilot, or rules`,
-  `Order notes, tags & Shopify Flow`,
-  `Zero duplicate revenue`,
+  `$9/mo flat for Autopilot & AI (never priced by volume)`,
+  `1-click, Autopilot, or rules — approve before merging`,
+  `Preserves order notes, tags & discounts`,
+  `Shopify Flow support & ready-to-use templates`,
 ];
 function Hero() {
   return (
@@ -988,16 +989,16 @@ var le = [
     {
       id: `sidekick`,
       name: `Sidekick`,
-      mark: `✦`,
+      mark: `+`,
     },
   ],
   ue = [
     {
       id: `merge`,
       prompt: `Merge today's repeat buyers over $100 and refund extra shipping.`,
-      done: `Ready: 4 repeat buyers found — $52.80 in shipping to refund.`,
-      action: `Approve 4 merges · $52.80 refund`,
-      detail: `Read-only preview · #1020–#1027 ready · Tags & notes preserved`,
+      done: `Found 4 repeat buyers — ready to refund $52.80 in shipping.`,
+      action: `4 merges ready · $52.80 refund`,
+      detail: `4 merged orders · #1020–#1027 archived · Tags & notes synced`,
       approvedAction: `4 merges approved · $52.80 refund queued`,
       approvedDetail: `Live merge queued · #1020–#1027 · Tags & notes preserved`,
     },
@@ -1005,8 +1006,8 @@ var le = [
       id: `find`,
       prompt: `Which paid orders can I merge before 3pm?`,
       done: `Found 3 buyers with matching addresses. Nothing has been changed yet.`,
-      action: `Approve 3 merges · $31.40 refund`,
-      detail: `Read-only preview · #1044, #1051, #1058 ready to merge`,
+      action: `3 merges ready · $31.40 refund`,
+      detail: `3 merged orders · #1044, #1051, #1058 ready · Tags & notes synced`,
       approvedAction: `3 merges approved · $31.40 refund queued`,
       approvedDetail: `Live merge queued · #1044, #1051, #1058 · Tags & notes preserved`,
     },
@@ -1014,7 +1015,7 @@ var le = [
       id: `hold`,
       prompt: `Hold VIP orders for 2 hours, then merge matching addresses.`,
       done: `Hold rule is ready. VIP tags stay on the merged order.`,
-      action: `Approve hold + merge rule`,
+      action: `Hold + merge rule ready`,
       detail: `Shopify Flow hold · 2 hours · Release after merge`,
       approvedAction: `Hold + merge rule approved`,
       approvedDetail: `Live hold queued · 2 hours · Release after merge`,
@@ -1040,7 +1041,7 @@ function AiSection() {
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
           >
             Ask your AI.{" "}
-            <span className={`text-ember`}>Approve in one click.</span>
+            <span className={`text-ember`}>It handles the rest.</span>
           </h2>
           <p className={`mt-3 text-muted`}>
             Works with Claude, ChatGPT & Shopify Sidekick. You approve every
@@ -1076,9 +1077,9 @@ function AiSection() {
                     </span>
                   </span>
                   <span
-                    className={`rounded-full bg-[#fff1ea] px-2.5 py-1 text-[11px] font-extrabold text-ember`}
+                    className={`whitespace-nowrap rounded-full bg-[#fff1ea] px-2.5 py-1 text-[11px] font-extrabold text-ember`}
                   >
-                    MCP
+                    MCP Beta
                   </span>
                 </button>
               );
@@ -1093,7 +1094,7 @@ function AiSection() {
               <span
                 className={`rounded-full bg-[#fff1ea] px-3 py-1 text-xs font-bold text-ember`}
               >
-                Order Merging · MCP
+                Order Merging · MCP Beta
               </span>
             </div>
             <div className={`mt-4 flex flex-wrap gap-2`}>
@@ -1134,11 +1135,17 @@ function AiSection() {
                   {i ? s.approvedDetail : s.detail}
                 </p>
               </div>
-              <Toggle
-                checked={i}
-                onChange={a}
-                label={`Approve suggested changes`}
-              />
+              {i ? (
+                <span className={`ai-approved-pill`}>Approved</span>
+              ) : (
+                <button
+                  type={`button`}
+                  className={`btn-primary ai-approve-btn`}
+                  onClick={() => a(!0)}
+                >
+                  Approve
+                </button>
+              )}
             </div>
             <div
               className={`mt-3 flex flex-wrap gap-3 text-xs font-bold text-save`}
@@ -1156,7 +1163,7 @@ function AiSection() {
   );
 }
 var fe = [
-    `Unlimited manual order merges`,
+    `Free forever manual merges`,
     `Refund extra shipping & free shipping threshold`,
     `Transfer order notes, tags & discounts`,
     `Zero duplicate revenue`,
@@ -1336,7 +1343,7 @@ function Pricing() {
         <p
           className={`mx-auto mt-6 max-w-3xl text-center text-sm font-semibold text-muted sm:text-base`}
         >
-          Free manual merges forever · Cancel Pro in 1 click inside Shopify ·
+          Free forever manual merges · Cancel Pro in 1 click inside Shopify ·
           Zero duplicate revenue.
         </p>
       </div>
@@ -1447,8 +1454,7 @@ function Rules() {
               <div className={`min-w-0`}>
                 <p className={`font-bold`}>Delay cancellation</p>
                 <p className={`text-sm text-muted`}>
-                  Wait before canceling source orders so fulfillment and emails
-                  stay clean.
+                  Wait before cancelling so fulfillment & emails stay clean.
                 </p>
               </div>
               <div className={`flex shrink-0 items-center gap-2`}>
@@ -1714,7 +1720,7 @@ function Faq() {
             <span className={`block text-ember`}>Fast replies.</span>
           </h2>
           <p className={`mt-4 max-w-md text-muted`}>
-            Fast email & live chat replies from the team who built it.
+            Direct 24/7 live chat with the team who built it.
           </p>
           <div className={`mt-8 rounded-[28px] bg-white p-5 hairline`}>
             <div
@@ -1745,15 +1751,25 @@ function Faq() {
               </div>
               <p className={`mt-4 text-sm text-muted`}>Our usual reply time</p>
               <p className={`text-lg font-extrabold`}>Under 5 minutes</p>
-              <a
-                href={SUPPORT_MAILTO}
+              <button
+                type={`button`}
                 className={`btn-dark mt-4 inline-flex w-full`}
+                onClick={() => {
+                  if (typeof window.Intercom === `function`) {
+                    window.Intercom(`show`);
+                  } else {
+                    window.location.href = SUPPORT_MAILTO;
+                  }
+                }}
               >
-                Email support
-              </a>
+                Chat with us
+              </button>
+              <p className={`mt-3 text-center text-sm font-semibold text-save`}>
+                Live chat · 24/7 online
+              </p>
               <a
                 href={SUPPORT_MAILTO}
-                className={`mt-3 block text-center text-sm font-semibold text-ember`}
+                className={`mt-2 block text-center text-sm font-semibold text-ember`}
               >
                 {SUPPORT_EMAIL}
               </a>

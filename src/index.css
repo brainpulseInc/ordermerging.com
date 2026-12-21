@@ -61,8 +61,29 @@ html, body { overflow-x: hidden; }
   color: #15803d;
   white-space: normal;
 }
+.health-pill p:first-child {
+  color: #6f6a64;
+  font-size: 11px;
+  font-weight: 700;
+}
 @media (width >= 40rem) {
   .health-pill p { font-size: 12px; }
+}
+.ai-approve-btn {
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.ai-approved-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #eaf7ee;
+  color: #15803d;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .reviews-grid {

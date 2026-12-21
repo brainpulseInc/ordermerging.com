@@ -37,10 +37,10 @@ export default function Privacy() {
           </h3>
           <p>
             If you contact us by email at support@briocommerce.com or
-            support@ordermerging.com, we collect your email address and any
-            details you include, such as your name or store URL. The Website
-            does not have a contact form, blog, mailing-list signup, or
-            affiliate program.
+            support@ordermerging.com, or through the live chat on the Website,
+            we collect your email address and any details you include, such as
+            your name or store URL. The Website does not have a contact form,
+            blog, mailing-list signup, or affiliate program.
           </p>
         </div>
         <div className="space-y-2">
@@ -133,8 +133,8 @@ export default function Privacy() {
             who assist us with hosting and operating the Website. These
             companies are authorized to use your personal information only as
             necessary to provide these services to us and not for their own
-            promotional purposes. Current providers include our website host and
-            Google Fonts.
+            promotional purposes.             Current providers include our website host, Google Fonts, and
+            Intercom for live chat support.
           </p>
         </div>
         <div className="space-y-2">
@@ -194,9 +194,10 @@ export default function Privacy() {
           </h3>
           <p>
             ordermerging.com does not currently use a contact form, blog
-            comments, or an on-site advertising pixel. Your browser or our host
-            may still store strictly necessary technical data required to load
-            the pages.
+            comments, or an on-site advertising pixel. The live chat widget may
+            set cookies needed to keep a support conversation available. Your
+            browser or our host may also store strictly necessary technical data
+            required to load the pages.
           </p>
         </div>
         <div className="space-y-2">
