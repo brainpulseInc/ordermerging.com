@@ -3,7 +3,6 @@ import { LanguageSwitcher, useI18n } from "./i18n";
 import { interpolate } from "./locales";
 
 const SHOPIFY_APP_URL = "https://apps.shopify.com/order-merging";
-const SHOPIFY_REVIEWS_URL = "https://apps.shopify.com/order-merging#adp-reviews";
 const HELP_CENTER_URL =
   "https://help.briocommerce.com/en/collections/18593684-order-merging";
 const SUPPORT_EMAIL = "support@ordermerging.com";
@@ -942,16 +941,6 @@ function Reviews() {
         >
           {t.reviewsHeading}
         </h2>
-        <p className={`mt-3 text-center text-sm font-semibold text-muted`}>
-          <a
-            href={SHOPIFY_REVIEWS_URL}
-            target={`_blank`}
-            rel={`noreferrer`}
-            className={`text-ember hover:text-ink`}
-          >
-            {t.reviewsBadge}
-          </a>
-        </p>
         <div className={`reviews-grid`}>
           {REVIEWS.map((e) => (
             <figure

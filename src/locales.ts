@@ -42,7 +42,6 @@ const en = {
   refundOff: "Shipping stays as charged. You can refund it later.",
   archived: "Archived ✓",
   reviewsHeading: "Trusted by Shopify merchants around the world",
-  reviewsBadge: "4.5 ★ · 12 reviews on the Shopify App Store",
   starsLabel: "5 out of 5 stars",
   countries: {
     "United States": "United States",
@@ -353,7 +352,6 @@ const fr: Dict = {
   refundOff: "La livraison reste facturée. Vous pourrez la rembourser plus tard.",
   archived: "Archivée ✓",
   reviewsHeading: "Adopté par des marchands Shopify dans le monde entier",
-  reviewsBadge: "4,5 ★ · 12 avis sur le Shopify App Store",
   starsLabel: "5 étoiles sur 5",
   countries: {
     "United States": "États-Unis",
@@ -649,7 +647,6 @@ const nl: Dict = {
   refundOff: "Verzending blijft zoals berekend. Je kunt later terugbetalen.",
   archived: "Gearchiveerd ✓",
   reviewsHeading: "Vertrouwd door Shopify-handelaren over de hele wereld",
-  reviewsBadge: "4,5 ★ · 12 reviews in de Shopify App Store",
   starsLabel: "5 van 5 sterren",
   countries: {
     "United States": "Verenigde Staten",
@@ -944,7 +941,6 @@ const de: Dict = {
   refundOff: "Der Versand bleibt wie berechnet. Sie können ihn später erstatten.",
   archived: "Archiviert ✓",
   reviewsHeading: "Von Shopify-Händlern weltweit genutzt",
-  reviewsBadge: "4,5 ★ · 12 Bewertungen im Shopify App Store",
   starsLabel: "5 von 5 Sternen",
   countries: {
     "United States": "Vereinigte Staaten",
@@ -1240,7 +1236,6 @@ const it: Dict = {
   refundOff: "La spedizione resta addebitata. Puoi rimborsarla più tardi.",
   archived: "Archiviato ✓",
   reviewsHeading: "Scelto da merchant Shopify in tutto il mondo",
-  reviewsBadge: "4,5 ★ · 12 recensioni sullo Shopify App Store",
   starsLabel: "5 stelle su 5",
   countries: {
     "United States": "Stati Uniti",
@@ -1535,7 +1530,6 @@ const es: Dict = {
   refundOff: "El envío se mantiene cobrado. Puedes reembolsarlo después.",
   archived: "Archivado ✓",
   reviewsHeading: "Con la confianza de comerciantes Shopify de todo el mundo",
-  reviewsBadge: "4,5 ★ · 12 reseñas en la Shopify App Store",
   starsLabel: "5 de 5 estrellas",
   countries: {
     "United States": "Estados Unidos",
@@ -1830,7 +1824,6 @@ const ptBR: Dict = {
   refundOff: "O frete permanece cobrado. Você pode reembolsar depois.",
   archived: "Arquivado ✓",
   reviewsHeading: "A confiança de lojistas Shopify no mundo todo",
-  reviewsBadge: "4,5 ★ · 12 avaliações na Shopify App Store",
   starsLabel: "5 de 5 estrelas",
   countries: {
     "United States": "Estados Unidos",
