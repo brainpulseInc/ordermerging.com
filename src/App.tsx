@@ -19,7 +19,7 @@ function Features() {
   const { t } = useI18n();
   return (
     <section id={`features`} className={`px-4 py-16 sm:px-6`}>
-      <div className={`mx-auto max-w-6xl`}>
+      <div className={`site-container`}>
         <p className={`text-xs font-bold tracking-[0.18em] text-muted`}>
           {t.featuresEyebrow}
         </p>
@@ -288,7 +288,7 @@ function Calculator() {
   return (
     <section id={`calculator`} className={`px-4 py-8 sm:px-6`}>
       <div
-        className={`mx-auto max-w-6xl rounded-[32px] bg-white p-6 hairline sm:p-8`}
+        className={`site-container rounded-[32px] bg-white p-6 hairline sm:p-8`}
       >
         <div className={`max-w-2xl`}>
           <p className={`text-xs font-bold tracking-[0.18em] text-muted`}>
@@ -439,7 +439,7 @@ function Footer() {
   return (
     <footer className={`px-4 pb-10 sm:px-6`}>
       <div
-        className={`mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-obsidian px-6 py-10 text-white sm:px-10`}
+        className={`site-container overflow-hidden rounded-[32px] bg-obsidian px-6 py-10 text-white sm:px-10`}
       >
         <div
           className={`flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between`}
@@ -465,7 +465,7 @@ function Footer() {
         </div>
       </div>
       <div
-        className={`mx-auto mt-8 flex max-w-6xl flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between`}
+        className={`site-container mt-8 flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between`}
       >
         <div className={`flex items-center gap-2`}>
           <img
@@ -543,12 +543,11 @@ function Header() {
       [e],
     ),
     (
-      <header
-        className={`sticky top-0 z-50 border-b transition-colors ${n ? `border-[#e6e1d8] bg-[#faf9f7]/90 backdrop-blur-md` : `border-transparent bg-[#faf9f7]/80 backdrop-blur-sm`}`}
-      >
-        <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6`}
-        >
+      <header className={`site-header${n ? ` is-scrolled` : ``}`}>
+        <div className={`px-4 sm:px-6`}>
+          <div
+            className={`site-container flex items-center justify-between gap-4 py-3`}
+          >
           <a href={`#top`} className={`flex min-w-0 items-center gap-2.5`}>
             <img
               src={assetUrl(`order-merging-icon.jpg`)}
@@ -607,13 +606,14 @@ function Header() {
               </span>
             </button>
           </div>
+          </div>
         </div>
         {e ? (
           <div
             id={`mobile-nav`}
-            className={`border-t border-[#e6e1d8] bg-[#faf9f7] px-4 py-4 md:hidden`}
+            className={`border-t border-[#e6e1d8] bg-[#faf9f7] px-4 py-4 sm:px-6 md:hidden`}
           >
-            <nav className={`flex flex-col gap-3`} aria-label={`Mobile`}>
+            <nav className={`site-container flex flex-col gap-3`} aria-label={`Mobile`}>
               {navLinks.map((e) => (
                 <a
                   key={e.href}
@@ -788,9 +788,9 @@ function HeroPreview() {
 function Hero() {
   const { t } = useI18n();
   return (
-    <section id={`top`} className={`site-grid relative overflow-hidden`}>
+    <section id={`top`} className={`site-grid relative overflow-hidden px-4 sm:px-6`}>
       <div
-        className={`mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-16`}
+        className={`site-container grid items-center gap-10 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16`}
       >
         <div>
           <div className={`mb-5 flex flex-wrap items-center gap-2`}>
@@ -934,7 +934,7 @@ function Reviews() {
       aria-labelledby={`reviews-heading`}
       className={`border-y border-line bg-white px-4 py-14 sm:px-6`}
     >
-      <div className={`mx-auto max-w-6xl`}>
+      <div className={`site-container`}>
         <h2
           id={`reviews-heading`}
           className={`text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl`}
@@ -1045,7 +1045,7 @@ function AiSection() {
       <div
         className={`pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-[repeating-linear-gradient(115deg,transparent,transparent_10px,rgba(226,106,59,0.08)_10px,rgba(226,106,59,0.08)_12px)] lg:block`}
       />
-      <div className={`relative mx-auto max-w-6xl`}>
+      <div className={`site-container relative`}>
         <div className={`mx-auto max-w-3xl text-center`}>
           <h2
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
@@ -1184,7 +1184,7 @@ function Pricing() {
   const { t } = useI18n();
   return (
     <section id={`pricing`} className={`px-4 py-16 sm:px-6`}>
-      <div className={`mx-auto max-w-6xl`}>
+      <div className={`site-container`}>
         <div className={`mx-auto max-w-2xl text-center`}>
           <p className={`text-xs font-bold tracking-[0.18em] text-muted`}>
             {t.pricingEyebrow}
@@ -1361,7 +1361,7 @@ function Rules() {
       id={`rules`}
       className={`site-grid overflow-x-hidden px-4 py-16 sm:px-6`}
     >
-      <div className={`mx-auto max-w-6xl min-w-0`}>
+      <div className={`site-container`}>
         <div className={`mx-auto max-w-3xl text-center`}>
           <h2
             className={`text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl`}
@@ -1625,7 +1625,7 @@ function Faq() {
   return (
     <section id={`faq`} className={`site-grid px-4 py-16 sm:px-6`}>
       <div
-        className={`mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr]`}
+        className={`site-container grid gap-10 lg:grid-cols-[0.9fr_1.1fr]`}
       >
         <div>
           <span
@@ -1757,6 +1757,56 @@ function Faq() {
   );
 }
 
+function BackToTop() {
+  const { t } = useI18n();
+  const [visible, setVisible] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      const hero = document.getElementById(`top`);
+      const pastHero = hero
+        ? window.scrollY > hero.offsetTop + hero.offsetHeight - 8
+        : window.scrollY > 640;
+      setVisible(pastHero);
+    };
+    onScroll();
+    window.addEventListener(`scroll`, onScroll, { passive: true });
+    return () => window.removeEventListener(`scroll`, onScroll);
+  }, []);
+
+  return (
+    <button
+      type={`button`}
+      className={`back-to-top${visible ? ` is-visible` : ``}`}
+      aria-label={t.backToTop}
+      aria-hidden={visible ? undefined : true}
+      tabIndex={visible ? 0 : -1}
+      onClick={() => {
+        const reduce = window.matchMedia(
+          `(prefers-reduced-motion: reduce)`,
+        ).matches;
+        window.scrollTo({ top: 0, behavior: reduce ? `auto` : `smooth` });
+      }}
+    >
+      <svg
+        width={18}
+        height={18}
+        viewBox={`0 0 20 20`}
+        fill={`none`}
+        aria-hidden={`true`}
+      >
+        <path
+          d={`M10 4.5 4.5 10M10 4.5 15.5 10M10 4.5V16`}
+          stroke={`currentColor`}
+          strokeWidth={`1.8`}
+          strokeLinecap={`round`}
+          strokeLinejoin={`round`}
+        />
+      </svg>
+    </button>
+  );
+}
+
 export default function App() {
   const { t } = useI18n();
   React.useEffect(() => {
@@ -1784,6 +1834,7 @@ export default function App() {
         <Faq />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
